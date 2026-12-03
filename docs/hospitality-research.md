@@ -56,3 +56,28 @@ Scope: a representative hospitality benchmark, not a claim to have reviewed most
 | https://www.sarovahotels.com/catering.html | Dedicated catering proposition and event requirements | Food-led catering feature linked to the existing quote planner |
 
 Decisions: rebuilt homepage with a visit enquiry planner, editorial welcome, three photo-led experience cards, separate stay/team stories, catering feature, actual photo gallery glimpse and practical arrival FAQs. Preserved espresso/ivory/copper palette and menu/cart functionality. Removed the mistaken investment page, enquiry script and all public investment/partnership links. Kept About and a guest-facing printable resort overview. No borrowed hotel amenities, ratings, room details, testimonials or price claims.
+
+## 3 December: closer competitive benchmark for a garden resort in Karandi
+
+Reviewed 14 relevant accommodation, garden, camping and event businesses, focusing on service overlap with Joy Ripples rather than comparing it indiscriminately to urban luxury hotels. Observations are of public website content and guest-information architecture, not independent facility audits or a ranking.
+
+| Official property website | What it does well | Appropriate Joy Ripples adaptation |
+|---|---|---|
+| [Panari Resort Nyahururu](https://www.panarihotels.com/resort-nyahururu/) | Location-led introduction, accommodation, conferences and weddings each have a clear route | Strong Karandi introduction and dedicated stay and event pages; collect occasion, guest count, layout and quotation details |
+| [HK Gardens Nanyuki](https://www.hk-gardens.com/) | Describes gardens, gazebos, dining and gatherings as distinct uses of a place | Explain the real garden setting with authentic photos and clear service descriptions |
+| [Aberdare Juniper Green Gardens](https://aberdarejunipergreengardens.co.ke/index.php) | Separates overnight stays, outdoors, dining and event experiences | Clarify Joy Ripples' day-visit, overnight and group paths in the existing experience sections |
+| [Esiankiki Resort Nanyuki](https://www.esiankikiresort.com/) | Different reservation actions for meals, stays and group events | Existing direct routes and clear service-specific enquiries rather than adding a fake booking checkout |
+| [Oloiden Camp](https://oloidencamp.com/accomodation/) | Makes camping equipment, capacity and inclusions easy to understand | Guests enquire about bringing tents, equipment, designated grounds, facilities and meals |
+| [Kembu Cottages campsite](https://www.kembucottages.com/campsite/) | Clearly communicates facilities, quiet-site rules and equipment | Improve camping preparation and FAQ on weather, tents, fire arrangements and site rules; do not claim unverified equipment |
+| [Ol Maisor Camp, Laikipia](https://olmaisorcamp.com/ngiliriti-campsite/) | Distinguishes self-camping from provided tent arrangements and explains practical facilities | Help campers ask exactly what equipment, site access and facilities are available |
+| [Castle Forest Lodge](https://www.castleforestlodge.com/) | Concise location and direct accommodation, activities and availability contact | Direct communication for exact room and arrival details; no unsupported travel time |
+| [Aberdare Country Club events](https://aberdarecountryclub.com/meetings-events/) | Names several types of group and private occasions | Clearly explain family, community, workplace and celebration enquiries |
+| [Savage Wilderness team building](https://savagewilderness.org/corporate-team-building-workshops/) | Connects objectives, programme, group requirements, meals, itinerary and FAQs | Refine team-day brief, objectives, accessibility and sample itinerary, without claiming Savage's activities or instructors |
+| [Methodist Resort garden hire](https://methodistresort.co.ke/garden.html) | Explains event use cases and the path to a quote | Clarify venue, date, guest count, tents, seating, catering and event arrangements to be confirmed |
+| [Mums Garden Resort](https://mumsgarden.co.ke/) | Garden story, food, stays and clearly named occasions | Refine original garden-led welcome and useful service descriptions; use only actual Joy Ripples imagery |
+| [Royal Green Gardens Resort](https://royalgreengardens.com/who-we-are/) | Describes the audience and available amenities as a resort proposition | Distinguish corporate, social, family and outdoor audiences while avoiding borrowed facility or capacity claims |
+| [Empaash Gardens](https://empaashgardens.co.ke/) | Focuses visitor on event setting and an event enquiry | Preserve the event planner and the verified location, and improve the information requested for a quotation |
+
+**Applied:** restored the requested original garden-table photograph to its homepage welcome placement and previous experiences placement, using the supplied 1536 × 2048 source. Updated the original service-page copy and the camping, stay, team-building and contact FAQs. The page structure, colours, navigation, full-width masthead, gallery, current forms and verified map remain intact. All wording is original and dedicated to Joy Ripples; no other property's assets, rates, capacities, reviews, facilities or guest policies are copied.
+
+**Owner decisions required next:** approved real room types, photos, dimensions, capacity, facilities and rates; confirmed hours and menu; camping equipment and rules; actual event capacity, venue hire inclusions, service options and prices; payment/deposit/cancellation terms; approved testimonials. These are the content gaps that a professional hospitality website must close. Do not substitute competitor details for these facts.
