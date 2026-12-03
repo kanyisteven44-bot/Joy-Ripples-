@@ -71,3 +71,11 @@ Extracted three selected still photographs at 3, 58 and 101 seconds from the new
 Checks: all 14 pages pass headings/IDs/links/assets/scripts validation; contact/cart/catering regression checks pass. Browser checks confirm the hero crop and gallery dialog with the new image/caption. Four changed visual pages fit 320/390/768px iframe widths without horizontal overflow (12 combinations). No messages sent or bookings made.
 
 Custom domain status was checked separately: joyripples.co.ke is not attached to the Vercel project, and the provider configuration check reports misconfigured DNS. Production remains joyripples.vercel.app. Canonical links remain on the working production domain until the custom domain is verified.
+
+## 3 December: guest-facing page and photography refresh
+
+- Updated headings and introductory copy across every page, with clear service-specific calls to action. Simplified the homepage and made actual resort photos the primary imagery, including the gardens, real food and group gatherings. Illustrative camping and room imagery stays clearly identified.
+- Added two newly selected, optimized WebP frames from the supplied group-activity video (18 and 82 seconds) to the gallery and relevant service pages. No video/audio was published. Added an accessible live gallery photograph count.
+- Improved responsive navigation at tablet sizes, image crops, cards, booking-enquiry framing and visual hierarchy using the established warm palette with a restrained garden-green accent. Added a real resort-sign arrival photo and enquiry action.
+- Localized page titles, descriptions, sharing photographs and lodging-business structured data using known public details only. Vercel now reports the custom apex domain attached and verified. A public Nyandarua County Government post independently places Joy Ripples Resort in Karandi, Laikipia County, but an exact entrance pin is still not verified.
+- All 14 pages passed structural and enquiry checks. No rooms, facilities, ratings, prices, check-in times or exact coordinates have been invented. The website remains an enquiry service, not a confirmed reservation or payment system.
