@@ -1,0 +1,136 @@
+/* A restrained editorial finish, layered over the approved resort design. */
+:root {
+  --paper: #fffdf9;
+  --ink: #2e271f;
+  --muted: #655a50;
+  --line: #ded5c8;
+  --copper: #925333;
+  --guest-forest: #34463a;
+  --guest-ivory: #f6f2eb;
+}
+body { font-size: 16px; line-height: 1.7; }
+header { padding-inline: clamp(24px, 5vw, 80px); gap: 24px; }
+header .brand { flex-shrink: 0; }
+header nav { gap: clamp(16px, 1.65vw, 27px); }
+header nav > a, .nav-group > summary { font-size: 14px; white-space: nowrap; }
+header .brand .resort-logo { width: 58px; height: 58px; }
+.nav-group > div { border: 1px solid var(--line); border-radius: 0; box-shadow: 0 12px 26px #29221d12; }
+.button, .button.small { border-radius: 2px; box-shadow: none; }
+.button:hover { transform: none; }
+.eyebrow { letter-spacing: 1.7px; }
+.section { padding-block: clamp(56px, 6.3vw, 92px); }
+.section-heading { margin-bottom: clamp(26px, 3vw, 44px); }
+h1, h2, h3 { text-wrap: balance; }
+.section-heading h2 { max-width: 760px; }
+.refined-hero { min-height: 570px; height: min(740px, calc(100svh - 130px)); }
+.refined-hero .hero-content { max-width: 850px; }
+.refined-hero h1 { font-size: clamp(56px, 7.1vw, 100px); }
+.refined-hero:before { background-position: center 62%; }
+.refined-hero:after { background: linear-gradient(90deg,#191b13d9 0%,#191b1390 45%,#191b131c 100%),linear-gradient(0deg,#1e211751,transparent 35%); }
+.refined-hero .hero-content>p:not(.eyebrow) { max-width: 560px; }
+.visit-planner { border-radius: 0; box-shadow: 0 9px 30px #34241a10; }
+.visit-planner .planner-heading h2 { font-size: 30px; }
+.visit-planner-wrap { margin-bottom: 0; }
+
+/* Keep the requested original portrait as a single, uninterrupted photograph. */
+.resort-welcome { align-items: center; gap: clamp(35px, 7vw, 110px); }
+.welcome-photo { padding: 0; margin: 0; max-width: 620px; }
+.welcome-photo > img:first-child { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: 650px; object-fit: contain; object-position: center; border: 0; background: #e9e4da; }
+.welcome-photo span { margin: 12px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+.welcome-copy > p:not(.eyebrow) { max-width: 520px; }
+
+/* Editorial image and text compositions instead of dashboard-like cards. */
+.signature-experiences { background: var(--guest-ivory); }
+.signature-grid { gap: clamp(20px, 3vw, 38px); }
+.signature-grid .signature-card:nth-child(n) { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.signature-grid .signature-card:nth-child(n) .signature-image img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.signature-card>div:last-child { padding: 22px 0 10px; }
+.signature-card .eyebrow { font-size: 11px; color: var(--copper); }
+.signature-card p:not(.eyebrow) { margin: 11px 0 17px; max-width: 40ch; }
+.signature-card .image-origin { display: none; }
+.signature-card .underlink { align-self: flex-start; }
+.stay-team-stories img { height: clamp(270px, 28vw, 440px); }
+.stay-team-stories article:nth-child(2) img { object-fit: contain; background: #eae4d7; }
+.stay-team-stories article>div { padding: clamp(34px, 4vw, 58px) 9%; }
+.stay-team-stories article>div h2 { font-size: clamp(33px, 3.7vw, 54px); }
+.catering-story { gap: clamp(35px, 6vw, 90px); }
+.catering-photo-pair img { border-radius: 0; }
+.glimpse-section { background: var(--guest-ivory); }
+.glimpse-grid { align-items: stretch; }
+.glimpse-grid img { object-fit: cover; object-position: center 50%; }
+.guest-essentials { border-bottom: 1px solid var(--line); }
+.home-location .arrival-map, .arrival-map { box-shadow: none; }
+.guest-finale { padding-block: 70px; }
+
+/* Service pages follow the same reading rhythm. */
+.journey-hero, .cater-hero { background: #35251f; color: var(--paper); }
+.editorial-hero { background: var(--guest-ivory); color: var(--ink); }
+.journey-hero h1, .cater-hero h1, .editorial-hero h1 { font-size: clamp(43px, 5.2vw, 73px); }
+.journey-hero > img, .cater-hero > img, .editorial-hero > img { object-position: center 48%; }
+.journey-hero > .real-group-hero { background: #eee8dc; padding: 0; object-fit: contain; }
+.planning-grid { gap: clamp(20px, 3.3vw, 42px); }
+.planning-grid .planning-card { padding: 25px 0; border: 0; border-top: 1px solid #be9c7f; border-radius: 0; background: transparent; box-shadow: none; }
+.planning-card h3 { font-size: 26px; }
+.planning-card p { margin-block: 13px 20px; }
+.room-preview figure img { width: 100%; max-height: 520px; height: auto; object-fit: contain; background: #ece6da; }
+.room-preview figcaption, .guest-photo-story figcaption { line-height: 1.6; }
+.guest-photo-story figure img { border-radius: 0; object-position: center 50%; }
+.guest-photo-story figure img[src*="garden-picnic"] { object-fit: contain; background: #eae4da; }
+.real-moments-grid figure img { aspect-ratio: 4 / 5; object-fit: contain; background: #e8e2d7; border-radius: 0; }
+.real-moments-grid figcaption { font-size: 19px; }
+.celebration-photo img { object-fit: contain; background: #eae4da; }
+.visit-invitation { padding-block: clamp(48px, 6vw, 85px); background: #f1e9dd; }
+.visit-invitation h2 { max-width: 21ch; }
+.shop-notice { background: #f0e9dd; border-color: #c4a78d; }
+.shop-notice p { max-width: 85ch; }
+.visit-form { box-shadow: none; border-radius: 0; }
+.visit-form input, .visit-form select, .visit-form textarea { font-size: 16px; }
+
+/* A true photo album: no face cropping, captions outside photos, full-size dialog. */
+.gallery-title { min-height: 390px; }
+.gallery-filters { gap: 8px; }
+.gallery-filters button { border-radius: 0; }
+.gallery-grid, .gallery-grid.filtered { display: block; columns: 3; column-gap: clamp(15px, 2.2vw, 30px); }
+.gallery-grid .gallery-item, .gallery-grid.filtered .gallery-item { display: inline-block; vertical-align: top; width: 100%; height: auto; break-inside: avoid; margin: 0 0 22px; background: transparent; border-radius: 0; text-align: left; overflow: visible; }
+.gallery-grid .gallery-item[hidden] { display: none !important; }
+.gallery-grid .gallery-item img { display: block; width: 100%; height: auto; max-height: 610px; object-fit: contain; object-position: center !important; background: #eae4da; transition: opacity .2s; }
+.gallery-grid .gallery-item:hover img { transform: none; opacity: .91; }
+.gallery-grid .gallery-item::before, .gallery-grid .gallery-item::after { display: none; }
+.gallery-grid .gallery-item > span { position: static; display: block; color: var(--ink); font: 500 18px/1.5 'Playfair Display', Georgia, serif; margin-top: 10px; }
+#photo-dialog #dialog-image { object-fit: contain; max-height: 74vh; }
+.site-footer { background: #2c251f; }
+.site-footer .footer-column a { line-height: 1.5; }
+
+@media (min-width: 1101px) and (max-width: 1250px) {
+  header { padding-inline: 3%; gap: 16px; }
+  header nav { gap: 15px; }
+  header .brand>span { display: none; }
+}
+@media (max-width: 900px) {
+  .gallery-grid, .gallery-grid.filtered { columns: 2; }
+  .section-heading h2 { text-wrap: initial; }
+  .real-moments-grid figure img { max-height: 540px; }
+}
+@media (max-width: 700px) {
+  header { padding-inline: 20px; }
+  header .brand .resort-logo { width: 48px; height: 48px; }
+  .refined-hero { height: auto; min-height: 530px; }
+  .refined-hero h1 { font-size: clamp(45px, 11.5vw, 66px); }
+  .refined-hero:before { background-position: 57% center; }
+  .refined-hero:after { background: linear-gradient(90deg,#191b13e0,#191b1372); }
+  .welcome-photo > img:first-child { height: auto; max-height: none; }
+  .resort-welcome { gap: 28px; }
+  .signature-grid { gap: 32px; }
+  .signature-grid .signature-card:nth-child(n) .signature-image img { height: auto; }
+  .signature-card>div:last-child { padding: 18px 0 0; }
+  .planning-grid .planning-card { padding: 22px 0; }
+  .gallery-title { min-height: 340px; }
+  .gallery-grid, .gallery-grid.filtered { column-gap: 13px; }
+  .gallery-grid .gallery-item, .gallery-grid.filtered .gallery-item { margin-bottom: 16px; }
+  .gallery-grid .gallery-item > span { font-size: 15px; margin-top: 7px; }
+  .gallery-grid .gallery-item img { max-height: 420px; }
+  .guest-finale { padding-block: 55px; }
+  .real-moments-grid figure img { max-height: none; }
+}
+@media (max-width: 420px) { .gallery-grid, .gallery-grid.filtered { columns: 1; } .gallery-grid .gallery-item img { max-height: 600px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
