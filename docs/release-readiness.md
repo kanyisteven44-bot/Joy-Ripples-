@@ -57,3 +57,9 @@ Replaced the inline map styling with a responsive map card on Contact and Home. 
 Validation: existing structural checks pass for all 13 pages; contact/cart/catering regression checks pass for both recipients; JavaScript syntax and whitespace checks pass. Browser inspection confirms the desktop homepage and arrival map. All 12 guest pages fit 320, 390 and 768px iframe widths without horizontal overflow (36 combinations). Tested phone navigation through its Stay & Camp disclosure to Camping. Supplied image paths pass static checks; the empty gallery dialog image has no source until a photograph is opened. No messages sent, bookings made or payments taken.
 
 Business readiness remains dependent on approved menu/rates, actual room details/photos, opening hours, booking terms and a confirmed entrance pin. This release does not add online booking inventory or payments.
+
+## 3 December: researched photographic upgrade
+
+Added two sourced, licensed Unsplash photographs (camping by Elijah Austin, dining by Pavel Gromov), local WebP assets and smaller responsive derivatives. Visible captions distinguish every new stock use from real resort photographs. Added photography credits, an experience ribbon, asymmetric homepage cards, a real-garden interlude, a camping hero and dining/catering/experiences editorials. Source research, asset provenance, rejected sources and verification are recorded in photographic-design-research.md. Existing gallery and enquiry behavior are preserved.
+
+Validation: 14-page structural checks and both-recipient enquiry regression checks pass. Browser inspected the desktop redesign and verified 36 width/page combinations without horizontal overflow. Vercel publication is verified separately against the resulting commit.
