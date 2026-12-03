@@ -63,3 +63,11 @@ Business readiness remains dependent on approved menu/rates, actual room details
 Added two sourced, licensed Unsplash photographs (camping by Elijah Austin, dining by Pavel Gromov), local WebP assets and smaller responsive derivatives. Visible captions distinguish every new stock use from real resort photographs. Added photography credits, an experience ribbon, asymmetric homepage cards, a real-garden interlude, a camping hero and dining/catering/experiences editorials. Source research, asset provenance, rejected sources and verification are recorded in photographic-design-research.md. Existing gallery and enquiry behavior are preserved.
 
 Validation: 14-page structural checks and both-recipient enquiry regression checks pass. Browser inspected the desktop redesign and verified 36 width/page combinations without horizontal overflow. Vercel publication is verified separately against the resulting commit.
+
+## 3 December: supplied group-day footage
+
+Extracted three selected still photographs at 3, 58 and 101 seconds from the newly supplied 117.94-second portrait video. Added optimized WebP images to Home, Team Building, Gatherings and the gallery, with honest video-still captions and portrait framing. The original video and its audio are not published. The team-building hero now uses supplied footage instead of the older posed group photo.
+
+Checks: all 14 pages pass headings/IDs/links/assets/scripts validation; contact/cart/catering regression checks pass. Browser checks confirm the hero crop and gallery dialog with the new image/caption. Four changed visual pages fit 320/390/768px iframe widths without horizontal overflow (12 combinations). No messages sent or bookings made.
+
+Custom domain status was checked separately: joyripples.co.ke is not attached to the Vercel project, and the provider configuration check reports misconfigured DNS. Production remains joyripples.vercel.app. Canonical links remain on the working production domain until the custom domain is verified.
