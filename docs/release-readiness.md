@@ -47,3 +47,13 @@ Checks: 13 pages pass headings, links, IDs and assets. Existing enquiry regressi
 Added a dedicated visual stylesheet: photographic dining, contact and gallery mastheads; image-backed closing sections; layered home welcome photographs; larger story images; refined typography, crops and subtle backgrounds. Preserved the approved brown/ivory/copper palette and real resort photographs. Phone dining tabs now wrap instead of showing a horizontal scrollbar.
 
 Checks: all 13 pages and local photo assets pass. Browser inspected dining masthead and phone photo/text treatment. Home, Dining, Contact and Gallery fit 320/390px iframe widths without horizontal page overflow. No business content or enquiry logic changed.
+
+## 3 December: page-by-page guest journey and map refinement
+
+Reviewed all twelve guest pages plus the missing-page screen. Added Home and Directions to shared navigation, exact-page indicators, footer arrival links, and tailored closing enquiries for About, Stay, Camping and Team Building. Moved the Gatherings closing invitation after its outdoor options. Improved form spacing, button targets, text contrast, print treatment and phone/tablet layout while retaining resort photographs and existing enquiry behaviour.
+
+Replaced the inline map styling with a responsive map card on Contact and Home. The Google Maps embed visibly resolves to Joy Ripples in Karandi. This remains a provider search result, not an owner-verified entrance pin; arrival-pin requests and the explicit qualification remain visible.
+
+Validation: existing structural checks pass for all 13 pages; contact/cart/catering regression checks pass for both recipients; JavaScript syntax and whitespace checks pass. Browser inspection confirms the desktop homepage and arrival map. All 12 guest pages fit 320, 390 and 768px iframe widths without horizontal overflow (36 combinations). Tested phone navigation through its Stay & Camp disclosure to Camping. Supplied image paths pass static checks; the empty gallery dialog image has no source until a photograph is opened. No messages sent, bookings made or payments taken.
+
+Business readiness remains dependent on approved menu/rates, actual room details/photos, opening hours, booking terms and a confirmed entrance pin. This release does not add online booking inventory or payments.

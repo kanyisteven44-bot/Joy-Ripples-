@@ -35,3 +35,38 @@
 @media(max-width:360px){.contact-intro h1,.gallery-title h1,.shop-intro h1{font-size:42px}.welcome-photo>img:first-child{height:370px}.welcome-photo .welcome-inset{height:135px}.journey-hero h1{font-size:44px}.cater-hero h1{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.resort-service img{transition:none}.resort-service:hover img{transform:none}}
 @media(max-width:700px){.dining-tabs{flex-wrap:wrap;white-space:normal;overflow:visible;gap:8px;padding:14px 20px}.dining-tabs a{padding:8px 11px;border:1px solid var(--line);min-height:40px;font-size:13px;line-height:1.5}.dining-tabs a[aria-current=page]{border-color:#a55c36;background:#f1e8dc}}
+
+/* Guest journey refinement: shared navigation, arrival map and responsive finishing. */
+:root{--copper:#99522f}
+img{max-width:100%}main{min-width:0}section,article,figure{min-width:0}
+p,li{overflow-wrap:break-word}
+.button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1.5}
+.button:focus-visible,.underlink:focus-visible{outline-color:#99522f}
+label,.field label{font-size:14px}.form-note,.form-note p,.planner-note{font-size:14px;line-height:1.7}
+header nav{gap:20px}.nav-home,.nav-directions{white-space:nowrap}
+nav a[aria-current="page"]{color:#854525;font-weight:600}
+.nav-group:has(a[aria-current="page"])>summary{color:#854525;font-weight:600}
+.resort-location{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:6%;align-items:center;background:#f1e8dc}
+.resort-location>div>p:not(.eyebrow){margin:22px 0;color:var(--muted);line-height:1.85}
+.arrival-checklist{padding-left:20px;margin:0 0 28px;color:var(--muted)}.arrival-checklist li+li{margin-top:8px}
+.arrival-map{margin:0;min-width:0;border:1px solid #d8c9b8;background:var(--paper);box-shadow:0 16px 36px #35251f0c}
+.map-heading{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid #d8c9b8;font-size:12px;font-weight:600;letter-spacing:1.2px}
+.map-heading span:last-child{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:400}
+.arrival-map iframe{display:block;width:100%;height:430px;border:0;background:#e8e1d6}
+.arrival-map figcaption{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px;line-height:1.7;font-size:14px;color:var(--muted)}
+.arrival-map figcaption p{max-width:370px}.arrival-map figcaption a{flex-shrink:0}
+.home-location{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center}
+.home-location>div>p:not(.eyebrow){margin:22px 0;color:var(--muted)}.home-location .button{margin-top:8px}
+.visit-invitation{padding:70px 8%;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:8%;background:#e8d8c5;border-top:1px solid #d8c9b8}
+.visit-invitation h2{font-size:clamp(34px,3.6vw,50px)}.visit-invitation p:not(.eyebrow){max-width:600px;margin-top:22px;color:#625146}
+.invitation-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-self:end}
+.planning-card{padding:30px;display:flex;flex-direction:column;align-items:flex-start}.planning-card h3{font-size:29px}.planning-card p{margin-block:18px}.planning-card .underlink{margin-top:auto}
+.contact-block>a{min-height:90px}.gallery-filters button{min-height:44px}.gallery-item:focus-visible{outline-offset:5px;outline:3px solid #99522f}
+.shop-notice{line-height:1.7}.shop-notice p{max-width:1000px}
+.site-footer .footer-column a{min-height:36px;display:flex;align-items:center}.footer-bottom{font-size:13px}
+@media(min-width:701px) and (max-width:1180px){header{height:88px;padding-inline:4%}header .brand>span{display:none}header nav{gap:17px}.nav-group summary,header nav>a{font-size:14px}header .brand .resort-logo{width:57px;height:57px}}
+@media(max-width:1000px){.resort-location,.home-location{grid-template-columns:1fr;gap:35px}.resort-location>div,.home-location>div{max-width:700px}.arrival-map iframe{height:420px}.planning-card{padding:24px}.arrival-map figcaption p{max-width:none}}
+@media(max-width:700px){html{scroll-padding-top:100px}header{height:82px}header nav{gap:0}header nav>a:not(.button){padding:12px 0;min-height:48px;border-bottom:1px solid var(--line)}header nav>.button{margin-top:18px}header nav.open{max-height:calc(100dvh - 82px);overscroll-behavior:contain}.brand small{font-size:9px}.guest-utility>span{font-size:12px}.section{padding:62px 22px}.resort-location,.home-location{gap:30px}.arrival-map iframe{height:340px}.map-heading{padding:15px 16px;flex-wrap:wrap;gap:6px}.arrival-map figcaption{padding:18px 16px;flex-direction:column;align-items:flex-start;gap:12px}.visit-invitation{padding:52px 22px;grid-template-columns:1fr;gap:28px}.invitation-actions{justify-self:start;width:100%}.invitation-actions .button{width:100%}.planning-card{padding:25px}.form-row{grid-template-columns:1fr;gap:0}.plan form{padding:24px 20px}.section-heading{margin-bottom:30px}.gallery-filters{gap:8px}.gallery-filters button{font-size:14px}.overview-sheet h1{font-size:clamp(34px,9vw,50px)}.site-footer{padding-bottom:100px}.signature-card p:not(.eyebrow),.planning-card p{font-size:16px}.dining-tabs a{font-size:14px;min-height:44px}.visit-planner label{font-size:14px}.contact-intro h1,.gallery-title h1,.shop-intro h1{font-size:clamp(38px,10.5vw,58px)}}
+@media(max-width:360px){.brand{font-size:16px;gap:8px}.brand .resort-logo{width:44px;height:44px}.brand small{font-size:8px}.menu{padding:8px 10px}.arrival-map iframe{height:300px}.visit-planner{padding:22px 15px}.map-heading span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.card,.gallery-item{transition:none}.button:hover{transform:none}}
+@media print{.guest-utility,.visit-invitation,.home-location,.arrival-map{display:none!important}.site-footer{padding-bottom:0}}
