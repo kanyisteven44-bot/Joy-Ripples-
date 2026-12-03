@@ -60,6 +60,26 @@ h1, h2, h3 { text-wrap: balance; }
 .glimpse-grid img { object-fit: cover; object-position: center 50%; }
 .guest-essentials { border-bottom: 1px solid var(--line); }
 .home-location .arrival-map, .arrival-map { box-shadow: none; }
+.home-location {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 52px);
+  padding-inline: 0;
+}
+.home-location > div {
+  width: min(calc(100% - 44px), 760px);
+  max-width: none;
+  justify-self: center;
+  text-align: center;
+}
+.home-location > .arrival-map {
+  width: 100%;
+  border-inline: 0;
+}
+.home-location .map-heading,
+.home-location .arrival-map figcaption {
+  padding-inline: max(22px, calc((100% - 1420px) / 2));
+}
+.home-location .arrival-map figcaption p { max-width: 660px; }
 .guest-finale { padding-block: 70px; }
 
 /* Service pages follow the same reading rhythm. */
