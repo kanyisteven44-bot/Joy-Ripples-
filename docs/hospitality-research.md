@@ -56,21 +56,3 @@ Scope: a representative hospitality benchmark, not a claim to have reviewed most
 | https://www.sarovahotels.com/catering.html | Dedicated catering proposition and event requirements | Food-led catering feature linked to the existing quote planner |
 
 Decisions: rebuilt homepage with a visit enquiry planner, editorial welcome, three photo-led experience cards, separate stay/team stories, catering feature, actual photo gallery glimpse and practical arrival FAQs. Preserved espresso/ivory/copper palette and menu/cart functionality. Removed the mistaken investment page, enquiry script and all public investment/partnership links. Kept About and a guest-facing printable resort overview. No borrowed hotel amenities, ratings, room details, testimonials or price claims.
-
-## 3 December: property-first photo clarity and purpose-based enquiries
-
-Compared these official resort and hotel resources, and the Google hotel photography guidance, to identify practical guest-journey patterns. All web copy is written for Joy Ripples; other properties' photographs, pricing, reviews, amenities and facilities are not reused.
-
-| Benchmark | Useful pattern | Implementation in Joy Ripples |
-|---|---|---|
-| [Enashipai Resort and Spa](https://www.enashipai.com/) | Accommodation, dining and events have distinct actions | Distinct page headlines and clear experience cards near the homepage planner |
-| [Esiankiki Resort and Spa](https://www.esiankikiresort.com/) | Visitors can start with the purpose of their meeting, group event or celebration | Context-specific, editable enquiry starters for celebrations, corporate teams, community groups and stays |
-| [Hemingways Eden Residence](https://www.hemingways-collection.com/eden-residence/) | Location-led hotel story and descriptions of real spaces | Clearer Karandi story, gardens first and truthful photo captions |
-| [Ol Lentille](https://www.ol-lentille.com/) | A strong local identity and separate stay and experience paths | Location-led photography and an original estate-specific welcome, with separate accommodation and activities |
-| [Sweetwaters Serena Camp](https://www.serenahotels.com/sweetwaters/) | Distinct dining journey and practical meal enquiries | Dining visit options and a direct route to the catering brief; no unapproved opening times or prices |
-| [Loisaba Conservancy location](https://www.loisaba.com/location) | Arrival guidance is a dedicated part of the guest experience | Verified property pin and a practical arrival guidance enquiry |
-| [Google Hotel Center photo guidance](https://support.google.com/hotelprices/answer/13483115) | Accurate, informative, visually strong property photos | Original supplied JPEGs in priority mastheads and the gallery lightbox; no fabricated room or building photographs |
-
-**Photo audit.** The best supplied original photos are up to 1536 pixels wide, whereas five video stills are only 576 × 1024. Displaying the latter as full-screen hero imagery makes them appear soft. Replaced the large group-activity hero with a genuine 1536 × 691 group photograph and small accompanying stills; moved the home, gallery, food, event and arrival images into split mastheads so they are displayed closer to their actual captured resolution without dark overlays. The gallery keeps all 16 images, places original photographs first, and uses the original JPEG file in the full-size viewer where available; video stills are distinct, contained, and never digitally invented. This improves clarity without misrepresenting property features. For rooms and future hero photographs, a new high-resolution shoot is still required.
-
-**Guest-content audit.** Added purpose-specific, editable enquiry starters with a safe, explicit service mapping; no fixed prices or availability promises. The menu remains a labelled planning catalogue pending resort approval. The checkout-like handoff is still an enquiry, not a payment or booking. The verified location is a destination pin, not a guarantee of gate access.

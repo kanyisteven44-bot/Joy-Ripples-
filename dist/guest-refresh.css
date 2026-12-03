@@ -21,3 +21,16 @@ header{background:#fffdf9;gap:24px}header .brand{letter-spacing:1.1px}header .br
 @media(max-width:700px){.section{padding-inline:22px}.refined-hero{min-height:570px;height:auto;padding:64px 22px 90px}.refined-hero h1{font-size:clamp(46px,11.5vw,72px);letter-spacing:-1.6px}.refined-hero .hero-content>p:not(.eyebrow){font-size:17px}.visit-planner-wrap{margin-top:-20px}.signature-grid{grid-template-columns:1fr}.signature-card:nth-child(n) .signature-image img{height:270px}.signature-card>div:last-child{padding:24px}.real-moments-grid{grid-template-columns:1fr 1fr;gap:12px}.real-moments-grid figure:first-child{grid-column:1/-1}.real-moments-grid figure:first-child img{aspect-ratio:5/4;object-position:center 60%}.real-moments-grid figure:not(:first-child) img{aspect-ratio:4/5}.real-moments-grid figcaption{font-size:17px;line-height:1.35}.guest-photo-story{grid-template-columns:1fr;gap:26px}.guest-photo-story figure img{height:310px}.journey-hero>img,.journey-visual img{height:330px}.journey-hero h1,.cater-hero h1,.editorial-hero h1{font-size:clamp(42px,10.8vw,58px)}.contact-intro,.gallery-title,.shop-intro{min-height:390px}.gallery-title:after{background:#2117139e}.gallery-grid{gap:10px}.section-heading>p{font-size:16px}.contact-intro .actions{gap:17px}.button{font-size:15px}.resort-ribbon a{font-size:17px}}
 @media(max-width:360px){.real-moments-grid{grid-template-columns:1fr}.real-moments-grid figure:first-child{grid-column:auto}.real-moments-grid figure:first-child img,.real-moments-grid figure:not(:first-child) img{aspect-ratio:4/5}.refined-hero{min-height:540px}}
 @media print{.guest-photo-story,.gallery-count{display:none!important}.overview-sheet{box-shadow:none}}
+
+/* Keep the established full-bleed layout and improve its real photography. */
+.refined-hero:before{background-image:url('assets/resort-lawn.jpg');animation:none;transform:none}
+.refined-hero:after{background:linear-gradient(90deg,rgba(23,24,17,.86) 0%,rgba(23,24,17,.62) 42%,rgba(23,24,17,.15) 75%,rgba(23,24,17,.05) 100%),linear-gradient(0deg,rgba(32,28,20,.37),transparent 42%)}
+.journey-hero>.real-group-hero{object-fit:contain;object-position:center;background:#eee6da;padding:20px}
+.group-feature img[src*="garden-marquee-setup"]{max-height:520px;object-fit:cover;object-position:center 62%}
+.real-moments-grid img[src*="garden-seating-guest"]{object-position:64% center}
+.real-moments-grid img[src*="garden-cake-celebration"]{object-position:center 54%}
+.gallery-item img[src*="garden-seating-guest"]{object-position:63% center}
+.gallery-item img[src*="garden-walkway-guest"]{object-position:62% center}
+.gallery-item img[src*="garden-red-roses"]{object-position:center 48%}
+#photo-dialog #dialog-image{width:auto;height:auto;max-width:min(88vw,1100px);max-height:72vh;object-fit:contain;margin-inline:auto}
+@media(max-width:700px){.refined-hero:after{background:linear-gradient(90deg,rgba(23,24,17,.87),rgba(23,24,17,.52) 75%,rgba(23,24,17,.30)),linear-gradient(0deg,rgba(32,28,20,.3),transparent 42%)}.journey-hero>.real-group-hero{height:auto;min-height:0;padding:15px;max-height:370px}.group-feature img[src*="garden-marquee-setup"]{max-height:340px}}

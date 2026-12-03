@@ -8,29 +8,8 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nav.classList.contains('open')){closeMenu();menu.focus()}else{const expanded=nav.querySelector('details[open]');if(expanded){expanded.open=false;expanded.querySelector('summary').focus()}}});
 document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{if(!$('#plan')){window.location.href='contact.html?service='+encodeURIComponent(b.dataset.service)+'#plan';return}$('#service').value=b.dataset.service;$('#plan').scrollIntoView({behavior:motion.matches?'instant':'smooth'});$('#service').focus({preventScroll:true})}));
 $('#year').textContent=new Date().getFullYear();
-const enquiryStarters={
- 'garden-day':['Food & drinks','I would like to arrange a garden day with refreshments or a meal. Please confirm available times and menu options.'],
- 'overnight':['Accommodation','I would like to enquire about an overnight stay. Please confirm available rooms, room photos, inclusions and rates.'],
- 'family-stay':['Accommodation','I am planning a family or group stay. Please advise on room arrangements, meals and any relevant accessibility options.'],
- 'retreat-stay':['Accommodation','I am planning a retreat with overnight accommodation. Please confirm room arrangements, group meals and the available spaces.'],
- 'camp-retreat':['Camping','I am planning a group camp or retreat. Please confirm the camping facilities, tent arrangements, meals and group requirements.'],
- 'own-tent':['Camping','I would like to bring my own tent. Please confirm the camping area, facilities, access arrangements and applicable campsite rules.'],
- 'camp-essentials':['Camping','Please advise on camping essentials, equipment arrangements, available facilities and any rules for cooking or fires.'],
- 'corporate-team':['Team building','I am planning a workplace team day. Please advise on group activities, meal arrangements, facilitation and available space.'],
- 'fellowship':['Team building','I am planning a church or community fellowship retreat. Please confirm group arrangements, space and catering options.'],
- 'group-day':['Team building','I am planning an outdoor group activity with family or friends. Please confirm suitable arrangements, meals and available activities.'],
- 'celebration':['Venue hire for events','I am planning a celebration. Please advise on venue availability, setup, catering, group arrangements and a quotation.'],
- 'organisation':['Venue hire for events','I am planning an organisation or workplace gathering. Please advise on the venue, schedule, setup and group catering.'],
- 'community-event':['Venue hire for events','I am planning a church or community gathering. Please confirm available space, arrangements and refreshments for the group.'],
- 'refreshments':['Food & drinks','I would like to visit for breakfast or refreshments. Please confirm available food and serving times.'],
- 'group-meal':['Food & drinks','I am planning a meal with a group. Please confirm the current menu, dietary options, serving arrangements and prices.'],
- 'catering-occasion':['Outside catering','I would like to discuss outside catering for my occasion. Please confirm available menus, service arrangements and quotation requirements.'],
- 'arrival':['Directions & arrival','I am planning a visit to Joy Ripples. Please advise on current gate access and arrival guidance.']
-};
 if($('#enquiry')){
 const params=new URLSearchParams(location.search);const requested=params.get('service');if([...$('#service').options].some(o=>o.value===requested))$('#service').value=requested;
-// Only known, user-selected starter templates can populate the editable details field.
-const starterKey=params.get('interest');const starter=Object.hasOwn(enquiryStarters,starterKey)?enquiryStarters[starterKey]:null;if(starter&&starter[0]===$('#service').value&&!$('#details').value)$('#details').value=starter[1];
 const hints={'Food & drinks':'Tell us about dietary needs or your preferred meal time.','Accommodation':'Share your planned arrival, departure and number of rooms.','Outside catering':'Include your event location, preferred menu and serving time.','Venue hire for events':'Tell us the occasion, preferred timing and setup you have in mind.','Team building':'Share your group goals, preferred timing and catering needs.','Camping':'Include your arrival and departure dates, tent arrangements, meals and equipment needs.','Directions & arrival':'Tell us where you are travelling from and ask about gate access or arrival guidance.'};
 function updateHint(){$('#service-hint').textContent=hints[$('#service').value]||''}$('#service').addEventListener('change',updateHint);updateHint();
 const today=new Date();$('#date').min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');

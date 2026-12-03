@@ -23,15 +23,3 @@ for(const person of ['isaac','joyce']){
  vm.runInNewContext('let draft="";'+part,{$:k=>els[k],document:{createElement:()=>({})},window:{open:u=>url=u},encodeURIComponent});callback({preventDefault(){}});assert.equal(new URL(url).pathname,person==='isaac'?'/254722693407':'/254722165863');assert(new URL(url).searchParams.get('text').includes('Dietary requests & lunch'));
 }
 console.log('PASS: contact, cart and catering enquiries for both recipients; cart validation, totals and encoded event details. No messages sent.');
-// Each published contextual link must use an allowlisted starter for the matching service.
-const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
-const starters=vm.runInNewContext(app.slice(app.indexOf('const enquiryStarters='),app.indexOf("if($('#enquiry'))"))+'enquiryStarters');
-let starterLinks=0;
-for(const f of fs.readdirSync(root).filter(x=>x.endsWith('.html'))){
- const html=fs.readFileSync(path.join(root,f),'utf8');
- for(const match of html.matchAll(/href="(contact\.html\?[^\"]*interest=[^\"]*)"/g)){
-  const u=new URL(match[1].replaceAll('&amp;','&'),'https://joyripples.co.ke/');const k=u.searchParams.get('interest');
-  assert(Object.hasOwn(starters,k),`${f}: unknown starter ${k}`);assert.equal(starters[k][0],u.searchParams.get('service'),`${f}: wrong service for ${k}`);starterLinks++;
- }
-}
-assert(starterLinks>=20);console.log(`PASS: ${starterLinks} contextual enquiry links resolve to the correct service and editable starter.`);
