@@ -32,5 +32,8 @@ header{background:#fffdf9;gap:24px}header .brand{letter-spacing:1.1px}header .br
 .gallery-item img[src*="garden-seating-guest"]{object-position:63% center}
 .gallery-item img[src*="garden-walkway-guest"]{object-position:62% center}
 .gallery-item img[src*="garden-red-roses"]{object-position:center 48%}
+.gallery-item img[src*="garden-roses-guest"]{object-position:center 38%}
+.gallery-item img[src*="rustic-garden-pavilion"]{object-position:center 32%}
+.gallery-item img[src*="garden-cake-celebration"]{object-position:center 37%}
 #photo-dialog #dialog-image{width:auto;height:auto;max-width:min(88vw,1100px);max-height:72vh;object-fit:contain;margin-inline:auto}
 @media(max-width:700px){.refined-hero:after{background:linear-gradient(90deg,rgba(23,24,17,.87),rgba(23,24,17,.52) 75%,rgba(23,24,17,.30)),linear-gradient(0deg,rgba(32,28,20,.3),transparent 42%)}.journey-hero>.real-group-hero{height:auto;min-height:0;padding:15px;max-height:370px}.group-feature img[src*="garden-marquee-setup"]{max-height:340px}}
