@@ -9,6 +9,7 @@ class Page(HTMLParser):
   if t=='h1':self.h1+=1
   if t=='a':self.links.append(d.get('href',''))
   if t=='img' and d.get('src'):self.assets.append(d['src'])
+  if d.get('data-image'):self.assets.append(d['data-image'])
   if t=='script' and d.get('src'):self.assets.append(d['src'])
 r=Path(__file__).resolve().parents[1]/'dist';pages={}
 for f in r.glob('*.html'):
