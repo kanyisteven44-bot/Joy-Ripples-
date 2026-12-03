@@ -86,7 +86,7 @@
 .home-page .home-journal-grid { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.44fr) minmax(0,.78fr); gap: 21px; align-items: start; }
 .home-page .home-journal-grid figure { margin: 0; min-width: 0; }
 .home-page .home-journal-grid img { width: 100%; display: block; height: clamp(220px, 27vw, 370px); object-fit: cover; object-position: 50% 46%; }
-.home-page .home-journal-grid figure:nth-child(2) img { object-fit: contain; background: #eee8df; }
+.home-page .home-journal-grid figure:nth-child(2) img { object-fit: cover; object-position: 63% center; background: #eee8df; }
 .home-page .home-journal-grid figcaption { font: 400 17px/1.5 'Playfair Display', Georgia, serif; margin-top: 11px; color: #514235; }
 
 /* Practical guidance, then the existing edge-to-edge map and direct contact. */
