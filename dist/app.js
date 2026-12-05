@@ -3,7 +3,7 @@ const menu=$('.menu'),nav=$('nav'),motion=window.matchMedia('(prefers-reduced-mo
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');nav.querySelectorAll('details').forEach(d=>d.open=false)}
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
-window.addEventListener('resize',()=>{if(window.innerWidth>1100)closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>1180)closeMenu()});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nav.classList.contains('open')){closeMenu();menu.focus()}else{const expanded=nav.querySelector('details[open]');if(expanded){expanded.open=false;expanded.querySelector('summary').focus()}}});
 document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{if(!$('#plan')){window.location.href='contact.html?service='+encodeURIComponent(b.dataset.service)+'#plan';return}$('#service').value=b.dataset.service;$('#service').dispatchEvent(new Event('change',{bubbles:true}));$('#plan').scrollIntoView({behavior:motion.matches?'instant':'smooth'});$('#service').focus({preventScroll:true})}));

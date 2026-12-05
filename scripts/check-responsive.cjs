@@ -1,0 +1,76 @@
+// Local, repeatable browser checks for the static website at representative sizes.
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const root = path.resolve(__dirname, '../dist');
+const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort();
+const widths = [320, 360, 390, 768, 1024, 1280, 1440];
+const types = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml' };
+const server = http.createServer((req, res) => {
+  const name = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+  res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+  fs.createReadStream(file).pipe(res);
+});
+
+async function main() {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}), args:['--no-sandbox']});
+  const audit = process.argv.includes('--audit');
+  const shotDir = process.env.RESPONSIVE_SCREENSHOTS;
+  if (shotDir) fs.mkdirSync(shotDir, {recursive:true});
+  let failures = 0;
+  try {
+    for (const width of widths) {
+      const ctx = await browser.newContext({viewport:{width,height:width < 700 ? 844 : 950}, deviceScaleFactor:1, reducedMotion:'reduce'});
+      // The tests exercise local application behavior only; third-party maps/fonts
+      // do not need network access for geometry tests.
+      await ctx.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      const page = await ctx.newPage();
+      for (const name of pages) {
+        const pageErrors = [];
+        const onError = error => pageErrors.push(error.message);
+        page.on('pageerror', onError);
+        await page.goto(`${base}/${name}`, {waitUntil:'load'});
+        const result = await page.evaluate(() => {
+          const w = document.documentElement.clientWidth;
+          const visible = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width>0 && r.height>0 && s.visibility!=='hidden' && s.display!=='none' && !e.closest('[hidden], dialog:not([open])'); };
+          const label = e => `${e.tagName.toLowerCase()}${e.classList.length ? '.'+[...e.classList].slice(0,2).join('.') : ''}${e.id ? '#'+e.id : ''}`;
+          const main = document.querySelector('main');
+          const excess = [...document.querySelectorAll('main *, header, header *, footer, footer *')].filter(e=>visible(e) && !e.closest('.skip-link,.scroll-progress') && (e.getBoundingClientRect().right>w+2 || e.getBoundingClientRect().left < -2)).slice(0,8).map(label);
+          const text = [...main.querySelectorAll('p,li,label,button,input,select,textarea,summary')].filter(e=>visible(e)&&e.textContent.trim()&& !e.classList.contains('eyebrow')).map(e=>({tag:label(e),size:parseFloat(getComputedStyle(e).fontSize),text:e.textContent.trim().slice(0,42)}));
+          const small = text.filter(e=>e.size<14).slice(0,8);
+          const h1 = main.querySelector('h1'), h2 = main.querySelector('h2');
+          return {scrollWidth:document.documentElement.scrollWidth, width:w, excess, small, h1:h1?Math.round(parseFloat(getComputedStyle(h1).fontSize)):null,h2:h2?Math.round(parseFloat(getComputedStyle(h2).fontSize)):null, menu:getComputedStyle(document.querySelector('.menu')).display, broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth && i.getAttribute('src')).map(i=>i.getAttribute('src'))};
+        });
+        page.off('pageerror', onError);
+        if (result.scrollWidth>width+1 || result.excess.length || result.broken.length || pageErrors.length) { failures++; console.log('ISSUE', width, name, JSON.stringify({...result,pageErrors})); }
+        else if(audit && (width===390 || width===1440)) console.log('AUDIT', width, name, JSON.stringify(result));
+        if (shotDir && (width===390||width===1440) && ['index.html','stay.html','contact.html','menu.html','gallery.html'].includes(name)) await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
+      }
+      // Verify the interactive navigation and visit form, without sending messages.
+      await page.goto(`${base}/index.html`);
+      if (width<=1180) {
+        await page.locator('.menu').click();
+        assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'true');
+        await page.locator('nav details').first().locator('summary').click();
+        assert.equal(await page.locator('nav details').first().getAttribute('open'),'');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'false');
+        await page.locator('#visit-service').selectOption({label:'Team building'});
+        await page.locator('#visit-guests').fill('12');
+        await page.getByRole('button',{name:'Plan my visit',exact:true}).click();
+        assert.equal(await page.locator('#service').inputValue(),'Team building');
+        assert.equal(await page.locator('#guests').inputValue(),'12');
+      }
+      await ctx.close();
+    }
+  } finally { await browser.close(); server.close(); }
+  console.log(`${pages.length} pages × ${widths.length} viewports = ${pages.length*widths.length} rendered-layout checks; ${failures} flagged layouts.`);
+  if (!audit) assert.equal(failures,0,'Responsive overflow, image or runtime errors found');
+}
+main().catch(error=>{server.close();console.error(error);process.exitCode=1;});

@@ -1,0 +1,152 @@
+/* Final typography and responsive layout system for every public page.
+   Keep the established photography, palette and page content. */
+@media screen {
+  :root {
+    --body-size: clamp(1rem, 0.96rem + .22vw, 1.125rem);
+    --display-size: clamp(3rem, 6.4vw, 5.875rem);
+    --heading-one: clamp(2.65rem, 4.7vw, 4.5rem);
+    --heading-two: clamp(2rem, 3.55vw, 3.25rem);
+    --heading-three: clamp(1.38rem, 1.9vw, 1.875rem);
+    --small-copy: .9375rem;
+  }
+  html { font-size: 100%; scroll-padding-top: 112px; }
+  body { font-size: var(--body-size); line-height: 1.7; }
+  main, section, article, figure, .field, .form-row > *, .planning-grid > *, .experience-grid > *, .resort-service-grid > *, .home-experience-grid > *, .shop-layout > *, .plan > *, .cater-planner > * { min-width: 0; }
+  main p:not(.eyebrow):not(.photo-note), main li, main dd, main dt { font-size: var(--body-size) !important; line-height: 1.68; overflow-wrap: anywhere; }
+  main p.eyebrow, main .eyebrow { font-size: .75rem !important; line-height: 1.5; letter-spacing: 1.35px; }
+  main h1, main .journey-hero h1, main .cater-hero h1, main .editorial-hero h1, main .page-hero h1, main .shop-intro h1, main .contact-intro h1, main .gallery-title h1 { font-size: var(--heading-one); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: break-word; }
+  .home-page .home-hero .hero-content h1 { font-size: var(--display-size); line-height: 1.05; letter-spacing: -.035em; }
+  main h2 { font-size: var(--heading-two) !important; line-height: 1.17; letter-spacing: -.025em; overflow-wrap: break-word; }
+  main h3 { font-size: var(--heading-three) !important; line-height: 1.27; letter-spacing: -.015em; }
+  main .planner-heading h2, main .product-body h2, main .shop-sidebar h2, main .overview-columns h2, main .cart-heading h2 { font-size: var(--heading-three) !important; line-height: 1.24; }
+  main .home-finale h2, main .guest-finale h2, main .closing h2 { font-size: clamp(2.5rem, 4.9vw, 4.4rem) !important; }
+  main .hero-content > p:not(.eyebrow), main .contact-intro > p:not(.eyebrow), main .page-hero p:not(.eyebrow), main .journey-hero p:not(.eyebrow), main .cater-hero p:not(.eyebrow), main .shop-intro p:not(.eyebrow) { font-size: clamp(1.0625rem,1.2vw,1.25rem) !important; line-height: 1.65; }
+  .home-page .home-welcome-copy .home-lead { font-size: clamp(1.25rem, 1.9vw, 1.625rem) !important; line-height: 1.5; }
+  main :is(.planner-note,.form-note,.visit-review-note,.visit-review-plain,.gallery-count,.shop-notice p,.product-price small,.cart-disclaimer,.concept-note p,.visit-process p,.visit-form-heading p:not(.eyebrow),.visit-guest-heading p,.gallery-item>span,.product-photo>span,#shop-results,.map-heading,.arrival-map figcaption p) { font-size: var(--small-copy) !important; line-height: 1.58; }
+  main figcaption, main .photo-credit-link, main .optional-label, main .field label span, main .visit-extras legend span { font-size: .875rem !important; line-height: 1.55; }
+  main .photo-note { font-size: .75rem; }
+  main .underlink, main .text-link, main .button, .button.small, .menu { font-size: .9375rem !important; }
+  .button, main button:not(.gallery-item):not(.dialog-close), main .underlink { min-height: 44px; }
+  main .underlink { display: inline-flex; max-width: 100%; align-items: center; white-space: normal; text-align: left; }
+  main :is(label,.field label,.visit-form .field label,.product-body label,.visit-extras legend) { font-size: .9375rem !important; line-height: 1.45; }
+  main :is(input,select,textarea) { font-size: 1rem !important; min-width: 0; max-width: 100%; min-height: 48px; }
+  main input[type="checkbox"], main input[type="radio"] { min-height: initial; }
+  main :is(.form-note,.planner-note,.visit-error,.visit-review-note,.cart-disclaimer) { overflow-wrap: anywhere; }
+  main :is(.visit-form,.cater-planner form,#shopping-cart,.visit-review,.visit-extras) { min-width: 0; }
+  .visit-form .visit-review-rows dd { overflow-wrap: anywhere; }
+  main .home-experience-copy>p:not(.eyebrow), main .product-body>p { font-size: 1rem !important; line-height: 1.65; }
+  main .home-experience-copy .eyebrow { font-size: .75rem !important; }
+  main .home-experience .underlink { min-height: 44px; }
+  main .home-journal-grid figcaption, main .gallery-grid .gallery-item>span { font-size: 1.0625rem !important; }
+  main .home-faq summary, main .planning-faq summary, main .faq summary, main .cater-faq summary { font-size: 1.0625rem; line-height: 1.5; min-height: 44px; }
+  .site-footer .footer-column>a, .site-footer .footer-brand p, .site-footer .footer-column>p { font-size: .9375rem; line-height: 1.55; }
+  .site-footer .footer-column h2 { font-size: 1rem; letter-spacing: .015em; }
+  .site-footer .footer-bottom { font-size: .8125rem; }
+  .guest-utility { font-size: .8125rem; }
+  header { flex-wrap: nowrap; gap: 20px; }
+  header .brand>span { display: block; }
+  header nav { justify-content: flex-end; gap: clamp(13px,1.35vw,23px); width: auto; padding: 0; }
+  header nav>a:not(.button), header .nav-group>summary { font-size: .9375rem; }
+  header nav>a.button { white-space: nowrap; }
+  header .nav-group>div>a { font-size: .9375rem; line-height: 1.5; }
+  header .menu { min-width: 64px; min-height: 44px; flex-shrink: 0; }
+  .mobile-visit a { font-size: .9375rem; min-height: 46px; }
+  .home-page .home-location { padding-inline: 0; }
+  .home-page .home-location > .arrival-map { width: 100%; }
+
+  /* Tablet / compact laptop navigation and smaller grids. */
+  @media (max-width: 1180px) {
+    header { height: 76px; padding-inline: clamp(18px,4vw,42px); }
+    header .brand { min-width: 0; flex-shrink: 1; }
+    header .brand>span { display: block; }
+    header .menu { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--ink); background: transparent; padding: 10px 16px; }
+    header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; width: auto; padding: 12px max(20px,4vw) 24px; background: var(--paper); border-bottom: 1px solid var(--line); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 12px 24px #2e271f18; }
+    header nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    header nav>a:not(.button), header .nav-group>summary { min-height: 48px; font-size: 1rem; padding: 12px 0; white-space: normal; border-bottom: 1px solid var(--line); }
+    header .nav-group { border-bottom: 0; }
+    header .nav-group>summary { justify-content: space-between; }
+    header .nav-group>div { position: static; border: 0; box-shadow: none; margin: 0; padding: 4px 15px 8px; background: #f4eee5; }
+    header .nav-group>div>a { font-size: 1rem; min-height: 44px; padding: 11px 0; }
+    header nav>.button { width: 100%; margin-top: 15px; min-height: 48px; }
+    main .home-experience-grid { gap: 30px 24px; }
+  }
+  @media (min-width: 701px) and (max-width: 980px) {
+    main .plan, main .cater-planner { grid-template-columns: 1fr; gap: 30px; }
+    main .plan>div { position: static; }
+    main .contact-block { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    main .shop-layout { display: block; }
+    main #shop-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    main #shop-categories button { min-height: 44px; font-size: .9375rem; }
+    main .shop-sidebar>a { margin-bottom: 15px; }
+    main .planning-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    main .planning-grid > :last-child:nth-child(3) { grid-column: 1/-1; }
+    .home-page .home-welcome { gap: 36px; }
+  }
+  @media (max-width: 700px) {
+    :root { --display-size: clamp(2.65rem, 10.8vw, 3.625rem); --heading-one: clamp(2.15rem, 9.2vw, 3rem); --heading-two: clamp(1.85rem, 7.9vw, 2.4rem); --heading-three: clamp(1.3rem, 5vw, 1.65rem); --body-size: 1rem; }
+    html { scroll-padding-top: 90px; }
+    header { height: 72px; padding-inline: 16px; gap: 12px; }
+    header .brand { font-size: 1.0625rem; gap: 9px; letter-spacing: .65px; }
+    header .brand .resort-logo { width: 44px; height: 44px; }
+    header .brand small { font-size: .5625rem; }
+    header .menu { padding-inline: 12px; }
+    .guest-utility { font-size: .75rem; text-align: center; line-height: 1.35; }
+    main .section:not(.home-location), .home-page .home-section { padding-inline: clamp(18px, 5.3vw, 26px); padding-block: 48px; }
+    main .section-heading, .home-page .home-editorial-heading { margin-bottom: 28px; }
+    main .section-heading>p { margin-top: 14px; }
+    .home-page .home-hero { min-height: 480px; padding: 54px 20px 80px; }
+    .home-page .home-hero .hero-content h1 { margin-top: 16px; }
+    .home-page .home-hero .hero-content>p:not(.eyebrow) { margin-top: 18px; }
+    .home-page .home-hero-kicker { font-size: .6875rem !important; line-height: 1.6; letter-spacing: 1.15px; }
+    .home-page .home-hero .actions { margin-top: 22px; }
+    .home-page .home-hero .hero-bottom { bottom: 27px; }
+    .home-page .home-planner .visit-planner { grid-template-columns: 1fr; padding: 23px 18px; gap: 15px; }
+    .home-page .home-planner .field, .home-page .home-planner .button, .home-page .home-planner .planner-note { grid-column: 1/-1; }
+    .home-page .home-planner .planner-heading h2 { font-size: 1.75rem !important; }
+    .home-page .home-planner .planner-heading h2 br { display: initial; }
+    .home-page .home-welcome .home-welcome-photo { width: 100%; max-width: 460px; }
+    .home-page .home-welcome-actions { gap: 16px; }
+    .home-page .home-experience-grid { gap: 36px; }
+    .home-page .home-experience-photo { aspect-ratio: 4 / 3; }
+    .home-page .home-experience-copy { padding-top: 16px; }
+    .home-page .home-gather-copy { padding: 36px 20px 42px; }
+    .home-page .home-gather-copy h2 { font-size: var(--heading-two) !important; }
+    .home-page .home-journal-grid figcaption { font-size: 1rem !important; }
+    .home-page .home-location { padding-inline: 0; padding-top: 48px; padding-bottom: 0; }
+    .home-page .home-location>div { width: calc(100% - 36px); }
+    main .journey-hero>div, main .cater-hero>div, main .editorial-hero>div { padding-block: 42px; padding-inline: 20px; }
+    main .page-hero, main .shop-intro, main .contact-intro, main .gallery-title { min-height: 320px; padding: 44px 20px; }
+    main .page-hero .actions, main .journey-hero .actions, main .cater-hero .actions { gap: 14px; flex-wrap: wrap; }
+    main .journey-hero>img, main .journey-visual img { height: clamp(250px,75vw,355px); }
+    main .plan, main .cater-planner { display: block; }
+    main .plan form, main .cater-planner form { padding: 23px 17px; }
+    main .visit-extras { padding: 16px 12px 10px; }
+    main .form-row { grid-template-columns: 1fr; gap: 0; }
+    main .visit-review-rows { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    main .contact-block>a { min-width: 0; }
+    main .contact-block strong { font-size: clamp(1.05rem, 4.9vw, 1.375rem); }
+    main .shop-layout { padding-inline: 18px; }
+    main .shop-notice { margin-inline: 18px; }
+    main #shop-categories { display: flex; flex-wrap: wrap; overflow: visible; gap: 8px; }
+    main #shop-categories button { white-space: normal; text-align: center; font-size: .9375rem; min-height: 44px; padding-inline: 11px; }
+    main .product-purchase { grid-template-columns: minmax(60px, .3fr) minmax(0,1fr); }
+    main .product-body { padding: 20px; }
+    main .product-purchase .button { min-height: 48px; white-space: normal; }
+    main .gallery-filters button { min-height: 44px; white-space: normal; }
+    main .gallery-grid .gallery-item { margin-bottom: 22px; }
+    .site-footer { padding-inline: 20px; gap: 26px 20px; }
+    .site-footer .footer-column>a { min-height: 44px; overflow-wrap: anywhere; }
+    .mobile-visit { padding-inline: 12px; }
+    .mobile-visit a { font-size: .875rem; }
+  }
+  @media (max-width: 370px) {
+    header .brand { font-size: .9375rem; gap: 7px; }
+    header .brand .resort-logo { width: 38px; height: 38px; }
+    header .menu { min-width: 58px; padding-inline: 8px; }
+    .site-footer { grid-template-columns: 1fr; }
+    .site-footer .footer-brand, .site-footer .footer-column, .site-footer .footer-bottom { grid-column: 1/-1; }
+    main .home-hero .hero-content h1 { font-size: 2.55rem; }
+    main .product-body { padding: 16px; }
+    main .visit-review-header { flex-wrap: wrap; }
+  }
+}
