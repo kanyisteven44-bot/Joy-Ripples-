@@ -56,6 +56,11 @@ async function main() {
           await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
         }
         if (name === 'index.html' && width <= 700) assert(result.h1>=24 && result.h1<=30 && result.h2===22, 'Mobile homepage typography must remain within the approved scale');
+        if (name !== '404.html') {
+          const logo = page.locator('header .resort-logo');
+          assert(await logo.isVisible(), `Official header logo missing on ${name} at ${width}px`);
+          assert(await logo.evaluate(img => img.complete && img.naturalWidth > 0), `Header logo did not load on ${name}`);
+        }
       }
       // Verify the interactive navigation and visit form, without sending messages.
       await page.goto(`${base}/index.html`);
@@ -67,6 +72,12 @@ async function main() {
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'false');
       }
+      await page.goto(`${base}/index.html#location`, {waitUntil:'load'});
+      await page.waitForFunction(() => {
+        const y = document.getElementById('location').getBoundingClientRect().top;
+        return y >= -3 && y < window.innerHeight * .65;
+      });
+      await page.goto(`${base}/index.html`, {waitUntil:'load'});
       await page.locator('.cin-hero-cta').click();
       const arrival = new Date(Date.now() + 7*86400000).toISOString().slice(0,10);
       const departure = new Date(Date.now() + 10*86400000).toISOString().slice(0,10);
