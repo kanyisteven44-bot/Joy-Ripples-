@@ -135,6 +135,10 @@
     if (Number.isInteger(count) && count >= 1 && count <= 10000) guests.value = String(count);
     let currentService = '';
     const savedExtras = new Map();
+    const requestedDeparture = params.get('departure');
+    if ((requested === 'Accommodation' || requested === 'Camping') && validDate(requestedDeparture || '') && requestedDeparture >= today && (!date.value || requestedDeparture > date.value)) {
+      savedExtras.set(requested, { departure: requestedDeparture });
+    }
     let draft = '';
 
     function collectExtras() {

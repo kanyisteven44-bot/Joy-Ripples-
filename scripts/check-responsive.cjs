@@ -45,12 +45,17 @@ async function main() {
           const text = [...main.querySelectorAll('p,li,label,button,input,select,textarea,summary')].filter(e=>visible(e)&&e.textContent.trim()&& !e.classList.contains('eyebrow')).map(e=>({tag:label(e),size:parseFloat(getComputedStyle(e).fontSize),text:e.textContent.trim().slice(0,42)}));
           const small = text.filter(e=>e.size<14).slice(0,8);
           const h1 = main.querySelector('h1'), h2 = main.querySelector('h2');
-          return {scrollWidth:document.documentElement.scrollWidth, width:w, excess, small, h1:h1?Math.round(parseFloat(getComputedStyle(h1).fontSize)):null,h2:h2?Math.round(parseFloat(getComputedStyle(h2).fontSize)):null, menu:getComputedStyle(document.querySelector('.menu')).display, broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth && i.getAttribute('src')).map(i=>i.getAttribute('src'))};
+          const menu = document.querySelector('.menu');
+          return {scrollWidth:document.documentElement.scrollWidth, width:w, excess, small, h1:h1?Math.round(parseFloat(getComputedStyle(h1).fontSize)):null,h2:h2?Math.round(parseFloat(getComputedStyle(h2).fontSize)):null, menu:menu?getComputedStyle(menu).display:null, broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth && i.getAttribute('src')).map(i=>i.getAttribute('src'))};
         });
         page.off('pageerror', onError);
         if (result.scrollWidth>width+1 || result.excess.length || result.broken.length || pageErrors.length) { failures++; console.log('ISSUE', width, name, JSON.stringify({...result,pageErrors})); }
         else if(audit && (width===390 || width===1440)) console.log('AUDIT', width, name, JSON.stringify(result));
-        if (shotDir && (width===390||width===1440) && ['index.html','stay.html','contact.html','menu.html','gallery.html'].includes(name)) await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
+        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','contact.html','menu.html','gallery.html'].includes(name)) {
+          await page.evaluate(async()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<window.innerHeight).map(img=>img.decode().catch(()=>{}))));
+          await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
+        }
+        if (name === 'index.html' && width <= 700) assert(result.h1>=24 && result.h1<=30 && result.h2===22, 'Mobile homepage typography must remain within the approved scale');
       }
       // Verify the interactive navigation and visit form, without sending messages.
       await page.goto(`${base}/index.html`);
@@ -61,12 +66,20 @@ async function main() {
         assert.equal(await page.locator('nav details').first().getAttribute('open'),'');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'false');
-        await page.locator('#visit-service').selectOption({label:'Team building'});
-        await page.locator('#visit-guests').fill('12');
-        await page.getByRole('button',{name:'Plan my visit',exact:true}).click();
-        assert.equal(await page.locator('#service').inputValue(),'Team building');
-        assert.equal(await page.locator('#guests').inputValue(),'12');
       }
+      await page.locator('.cin-hero-cta').click();
+      const arrival = new Date(Date.now() + 7*86400000).toISOString().slice(0,10);
+      const departure = new Date(Date.now() + 10*86400000).toISOString().slice(0,10);
+      await page.locator('#arrival-date').fill(arrival);
+      await page.locator('#departure-date').fill(departure);
+      await page.locator('#reserve-guests').fill('3');
+      await page.getByRole('button',{name:'Check Availability'}).click();
+      await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === 'Accommodation');
+      await page.locator('#visit-extra-departure').waitFor();
+      assert.equal(await page.locator('#service').inputValue(),'Accommodation');
+      assert.equal(await page.locator('#date').inputValue(),arrival);
+      assert.equal(await page.locator('#visit-extra-departure').inputValue(),departure);
+      assert.equal(await page.locator('#guests').inputValue(),'3');
       await ctx.close();
     }
   } finally { await browser.close(); server.close(); }
