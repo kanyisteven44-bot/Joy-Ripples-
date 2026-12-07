@@ -73,6 +73,9 @@ async function main() {
       });
       assert(Math.abs(fold.heroTop-fold.headerBottom) <= 2, `Hero must begin immediately below the header at ${width}px`);
       assert(Math.abs(fold.heroBottom-fold.height) <= 2 && fold.nextTop >= fold.height-2, `Hero must fill the first viewport at ${width}px: ${JSON.stringify(fold)}`);
+      assert.equal(await page.locator('.cin-experience-grid .cin-feature').count(),4,'Four primary experiences must remain discoverable');
+      assert.equal(await page.locator('.cin-gallery-grid img').count(),3,'The homepage gallery preview must contain three real photographs');
+      assert.equal(await page.locator('.cin-final-invitation a[href="reserve.html"]').count(),1,'The final invitation must link to reservations');
       await page.locator('.cin-hero-scroll').click();
       await page.waitForFunction(() => document.getElementById('discover').getBoundingClientRect().top < window.innerHeight * .65);
       await page.goto(`${base}/index.html`, {waitUntil:'load'});
