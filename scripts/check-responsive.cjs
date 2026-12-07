@@ -6,7 +6,8 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../dist');
 const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort();
-const widths = [320, 360, 390, 768, 1024, 1280, 1440];
+const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
+const heights = {320:568, 360:740, 390:844, 768:1024, 1024:768, 1280:720, 1440:950, 1920:1080};
 const types = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const name = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -26,7 +27,7 @@ async function main() {
   let failures = 0;
   try {
     for (const width of widths) {
-      const ctx = await browser.newContext({viewport:{width,height:width < 700 ? 844 : 950}, deviceScaleFactor:1, reducedMotion:'reduce'});
+      const ctx = await browser.newContext({viewport:{width,height:heights[width]}, deviceScaleFactor:1, reducedMotion:'reduce'});
       // The tests exercise local application behavior only; third-party maps/fonts
       // do not need network access for geometry tests.
       await ctx.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
@@ -64,6 +65,17 @@ async function main() {
       }
       // Verify the interactive navigation and visit form, without sending messages.
       await page.goto(`${base}/index.html`);
+      const fold = await page.evaluate(() => {
+        const hero = document.querySelector('.cin-hero').getBoundingClientRect();
+        const header = document.querySelector('header').getBoundingClientRect();
+        const next = document.getElementById('discover').getBoundingClientRect();
+        return { heroTop:hero.top, headerBottom:header.bottom, heroBottom:hero.bottom, nextTop:next.top, height:innerHeight };
+      });
+      assert(Math.abs(fold.heroTop-fold.headerBottom) <= 2, `Hero must begin immediately below the header at ${width}px`);
+      assert(Math.abs(fold.heroBottom-fold.height) <= 2 && fold.nextTop >= fold.height-2, `Hero must fill the first viewport at ${width}px: ${JSON.stringify(fold)}`);
+      await page.locator('.cin-hero-scroll').click();
+      await page.waitForFunction(() => document.getElementById('discover').getBoundingClientRect().top < window.innerHeight * .65);
+      await page.goto(`${base}/index.html`, {waitUntil:'load'});
       if (width<=1180) {
         await page.locator('.menu').click();
         assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'true');

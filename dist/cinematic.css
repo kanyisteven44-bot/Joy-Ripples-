@@ -19,6 +19,7 @@
   --small-copy: 14px;
   --cin-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --cin-text: 'DM Sans', Arial, sans-serif;
+  --cin-header-height: 72px;
 }
 html { scroll-padding-top: 78px; }
 body { background: #fff; color: var(--ink); font-family: var(--cin-text); }
@@ -29,7 +30,7 @@ main .eyebrow { color: #777; letter-spacing: .15em; font-weight: 500; }
 .guest-utility { display: none !important; }
 .scroll-progress { background: #a88a57 !important; height: 2px !important; }
 body > header, body > header.scrolled {
-  position: sticky; top: 0; z-index: 50; height: 72px; padding: 0 clamp(24px, 4.5vw, 80px);
+  position: sticky; top: 0; z-index: 50; height: var(--cin-header-height); padding: 0 clamp(24px, 4.5vw, 80px);
   background: #202020; color: #fff; border: 0; box-shadow: none;
 }
 body > header .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; font-family: Georgia, serif; font-size: 19px; font-weight: 400; letter-spacing: .18em; line-height: 1; white-space: nowrap; }
@@ -99,7 +100,9 @@ main .gallery-filters button.active, main #shop-categories button.active { backg
 .cin-home { overflow: clip; }
 .cin-hero {
   position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
-  min-height: clamp(420px, 38vw, 570px); padding: 48px 28px; text-align: center;
+  min-height: max(400px, calc(100vh - var(--cin-header-height)));
+  min-height: max(400px, calc(100svh - var(--cin-header-height)));
+  padding: 56px 28px 92px; text-align: center;
   color: #fff; background: #393a36;
 }
 .cin-hero .cin-hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 63%; filter: saturate(.95) contrast(1.04); }
@@ -111,6 +114,9 @@ main .cin-hero p.cin-kicker { font-family: var(--cin-text); color: #fff; font-si
 main .cin-hero p.cin-hero-subtitle { font-family: var(--cin-display); font-style: italic; color: #fff; font-size: clamp(15px, 1.25vw, 18px) !important; line-height: 1.55; max-width: 610px; margin: 16px auto 24px; }
 .cin-hero .cin-hero-cta { min-height: 46px; padding: 11px 24px; color: #fff; background: #18181838; border-color: #fff; font-weight: 400; font-size: 14px !important; }
 .cin-hero .cin-hero-cta:hover { background: #fff; color: #202020; border-color: #fff; }
+.cin-hero-scroll { position: absolute; z-index: 1; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 16px; color: #fff; font: 500 10px/1.4 var(--cin-text); letter-spacing: .17em; text-transform: uppercase; text-decoration: none; }
+.cin-hero-scroll::after { content: ''; width: 9px; height: 9px; border: solid #fff; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.cin-hero-scroll:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cin-hero .cin-image-credit { position: absolute; bottom: 12px; right: 18px; font-size: 10px; font-family: var(--cin-text); color: #f9f6ed; letter-spacing: .05em; }
 .cin-content { width: min(1400px, 92%); margin: 0 auto; padding: 54px 0 60px; display: grid; gap: 44px; }
 .cin-split { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr); align-items: center; gap: clamp(30px, 5.5vw, 84px); }
@@ -161,7 +167,8 @@ main .cin-hero p.cin-hero-subtitle { font-family: var(--cin-display); font-style
 .cin-reserve-card .cin-reserve-contact { display: flex; justify-content: center; margin-top: 18px; }
 
 @media (max-width: 1180px) {
-  body > header, body > header.scrolled { height: 58px; padding-inline: 22px; }
+  :root { --cin-header-height: 58px; }
+  body > header, body > header.scrolled { padding-inline: 22px; }
   body > header .brand { font-size: 17px; }
   body > header .brand .resort-logo { width: 44px; height: 44px; }
   body > header .menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-width: 44px; min-height: 44px; padding: 0; color: #fff; background: transparent; border: 0; font-size: 0 !important; }
@@ -175,10 +182,10 @@ main .cin-hero p.cin-hero-subtitle { font-family: var(--cin-display); font-style
   body > header nav > a.button.small:hover { background: #494949; color: #fff; }
 }
 @media (max-width: 700px) {
-  :root { --body-size: 14px; --display-size: 30px; --heading-one: 30px; --heading-two: 22px; --heading-three: 20px; --small-copy: 14px; }
+  :root { --body-size: 14px; --display-size: 30px; --heading-one: 30px; --heading-two: 22px; --heading-three: 20px; --small-copy: 14px; --cin-header-height: 52px; }
   html { scroll-padding-top: 58px; }
   body { font-size: 14px; line-height: 1.55; }
-  body > header, body > header.scrolled { height: 52px; padding-inline: 17px; }
+  body > header, body > header.scrolled { padding-inline: 17px; }
   body > header .brand { font-size: 13px; letter-spacing: .17em; gap: 8px; }
   body > header .brand .resort-logo { width: 36px; height: 36px; }
   .site-footer .brand { font-size: 15px; letter-spacing: .12em; gap: 9px; }
@@ -196,13 +203,14 @@ main .cin-hero p.cin-hero-subtitle { font-family: var(--cin-display); font-style
   main :is(.planning-faq,.faq,.cater-faq) summary { font-size: 14px; }
   main :is(label,.field label,.visit-form .field label,.product-body label,.visit-extras legend) { font-size: 14px !important; }
   main :is(input,select,textarea) { font-size: 16px !important; /* prevents auto-zoom when tapped on iOS */ }
-  .cin-hero { min-height: 365px; padding: 30px 17px 36px; }
+  .cin-hero { padding: 36px 17px 84px; }
   .cin-hero .cin-hero-photo { object-position: center 62%; }
   main .cin-hero p.cin-kicker { font-size: 10px !important; letter-spacing: .14em; margin-bottom: 13px; }
   .cin-kicker::before, .cin-kicker::after { display: none; }
   .cin-hero h1 { font-size: clamp(24px, 7.5vw, 30px) !important; line-height: 1.17; letter-spacing: -.025em; }
   main .cin-hero p.cin-hero-subtitle { font-size: 14px !important; line-height: 1.5; max-width: 310px; margin: 14px auto 19px; }
   .cin-hero .cin-hero-cta { font-size: 13px !important; min-height: 44px; padding: 10px 19px; }
+  .cin-hero-scroll { bottom: max(16px, env(safe-area-inset-bottom)); font-size: 10px; }
   .cin-hero .cin-image-credit { display: none; }
   .cin-content { width: auto; margin: 0 18px; padding: 28px 0 38px; gap: 30px; }
   .cin-split, .cin-split.cin-reverse { grid-template-columns: 1fr; gap: 14px; }
