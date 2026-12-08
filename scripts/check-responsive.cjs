@@ -52,7 +52,7 @@ async function main() {
         page.off('pageerror', onError);
         if (result.scrollWidth>width+1 || result.excess.length || result.broken.length || pageErrors.length) { failures++; console.log('ISSUE', width, name, JSON.stringify({...result,pageErrors})); }
         else if(audit && (width===390 || width===1440)) console.log('AUDIT', width, name, JSON.stringify(result));
-        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','camping.html','contact.html','menu.html','gallery.html'].includes(name)) {
+        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','camping.html','contact.html','menu.html','gallery.html','catering.html','gatherings.html','team-building.html'].includes(name)) {
           await page.evaluate(async()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<window.innerHeight).map(img=>img.decode().catch(()=>{}))));
           await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
         }
@@ -124,6 +124,20 @@ async function main() {
         await page.locator('#view-cart').click();
         await page.locator('dialog[open] .cart-line').waitFor();
         await page.locator('#close-cart').click();
+
+        await page.goto(`${base}/catering.html`);
+        await page.locator('button[data-occasion="Corporate or team event"]').click();
+        assert.equal(await page.locator('#event-type').inputValue(), 'Corporate or team event');
+        await page.locator('#event-package').selectOption('1050');
+        await page.locator('#event-guests').fill('20');
+        assert.match(await page.locator('#event-estimate').textContent(), /21,000/);
+
+        for (const [pageName, service] of [['gatherings.html', 'Venue hire for events'], ['team-building.html', 'Team building']]) {
+          await page.goto(`${base}/${pageName}`);
+          await page.locator('.jr-hero-actions .button').click();
+          await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === service);
+          assert.equal(await page.locator('#service').inputValue(), service);
+        }
       }
       await ctx.close();
     }

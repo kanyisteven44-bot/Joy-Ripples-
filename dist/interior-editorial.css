@@ -93,6 +93,57 @@
 .jr-dining-page .moment-copy { padding: 0; background: #fff; color: #242424; }
 .jr-dining-page .moment-copy h2, .jr-dining-page .moment-copy h2 em { color: #242424; font-style: normal; }
 
+.jr-team-photo {
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: clamp(20px, 4vw, 64px);
+  background: #f7f5f1;
+}
+.jr-team-photo img { display: block; width: 100%; height: auto; }
+.jr-events-page .journey-hero > img { object-position: center 54%; }
+.jr-editorial-page .section.real-moments { border-top: 1px solid #e6e3dd; }
+.jr-editorial-page .real-moments-grid { gap: clamp(12px, 2vw, 24px); }
+.jr-editorial-page .real-moments-grid figure { padding: 0; margin: 0; }
+.jr-editorial-page .real-moments-grid figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #f7f5f1;
+}
+.jr-editorial-page .real-moments-grid figcaption { margin-top: 9px; padding: 0; color: #555; font: 400 14px/1.5 var(--cin-text); }
+.jr-editorial-page .real-moments-actions { margin-top: 23px; }
+.jr-editorial-page .day-outline li { padding: 14px 0; border-color: #e6e3dd; }
+.jr-editorial-page .day-outline strong { font-size: 21px; }
+.jr-editorial-page .day-outline span { margin-top: 4px; }
+.jr-event-details .simple-list { border-left: 1px solid #b49a75; padding: 5px 0 5px 27px; }
+.jr-catering-page .occasion-choice { padding-top: 24px; }
+.jr-catering-page .event-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 0;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid #b49a75;
+  border-bottom: 1px solid #e6e3dd;
+  border-radius: 0;
+}
+.jr-catering-page .event-options button:hover { background: #faf9f7; }
+.jr-catering-page .event-options span { font: 400 clamp(22px, 2vw, 28px)/1.2 var(--cin-display); }
+.jr-catering-page .event-options p { color: #555; margin: 12px 0 14px; }
+.jr-catering-page .event-options small { margin-top: auto; color: #242424; border-color: #b49a75; }
+.jr-catering-page > .section.cater-planner { padding-top: 0; gap: clamp(26px, 5vw, 72px); }
+.jr-catering-page .cater-planner form { background: #fff; border: 1px solid #e6e3dd; border-radius: 0; box-shadow: none; }
+.jr-catering-page .form-title { margin: 0 0 20px; }
+.jr-catering-page .estimate-box { background: #faf9f7; border-color: #b49a75; }
+.jr-catering-page .planning-assurance { background: #faf9f7; border-color: #e6e3dd; }
+.jr-catering-page .cater-detail { display: block; width: 100%; max-height: 390px; object-fit: cover; }
+.jr-catering-page .cater-faq { border-top: 1px solid #e6e3dd; }
+.jr-catering-page .cater-faq details { border-color: #e6e3dd; }
+
 @media (min-width: 1181px) {
   body:has(.jr-editorial-page) > header .nav-group:has([aria-current="page"]) > summary { color: #f3dfbd; }
 }
@@ -132,4 +183,13 @@
   .jr-dining-page .product-body h2 { font-size: 20px !important; }
   .jr-dining-page .editorial-moment { display: grid; grid-template-columns: 1fr; gap: 19px; padding: 20px 0 36px; }
   .jr-dining-page .editorial-moment figure img { height: 235px; }
+  .jr-team-photo { order: -1; padding: 0; }
+  .jr-editorial-page .real-moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jr-editorial-page .real-moments-grid figure:first-child { grid-column: 1 / -1; }
+  .jr-editorial-page .real-moments-grid figure:first-child img { aspect-ratio: 16 / 11; }
+  .jr-editorial-page .real-moments-grid figcaption { font-size: 13px; }
+  .jr-editorial-page .day-outline strong { font-size: 18px; }
+  .jr-catering-page .event-options { gap: 14px; }
+  .jr-catering-page .event-options button { padding: 15px 0; }
+  .jr-catering-page .cater-detail { max-height: 245px; }
 }
