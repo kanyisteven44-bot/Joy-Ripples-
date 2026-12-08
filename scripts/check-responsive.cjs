@@ -52,7 +52,7 @@ async function main() {
         page.off('pageerror', onError);
         if (result.scrollWidth>width+1 || result.excess.length || result.broken.length || pageErrors.length) { failures++; console.log('ISSUE', width, name, JSON.stringify({...result,pageErrors})); }
         else if(audit && (width===390 || width===1440)) console.log('AUDIT', width, name, JSON.stringify(result));
-        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','camping.html','contact.html','menu.html','gallery.html','catering.html','gatherings.html','team-building.html'].includes(name)) {
+        if (shotDir && (width===390||width===1440)) {
           await page.evaluate(async()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<window.innerHeight).map(img=>img.decode().catch(()=>{}))));
           await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
         }
@@ -99,7 +99,7 @@ async function main() {
       await page.locator('#arrival-date').fill(arrival);
       await page.locator('#departure-date').fill(departure);
       await page.locator('#reserve-guests').fill('3');
-      await page.getByRole('button',{name:'Check Availability'}).click();
+      await page.getByRole('button',{name:'Request availability'}).click();
       await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === 'Accommodation');
       await page.locator('#visit-extra-departure').waitFor();
       assert.equal(await page.locator('#service').inputValue(),'Accommodation');
@@ -138,6 +138,24 @@ async function main() {
           await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === service);
           assert.equal(await page.locator('#service').inputValue(), service);
         }
+
+        const map = await page.locator('#getting-here iframe').boundingBox();
+        assert(map && map.width >= width - 2, 'The arrival map should fill the available page width');
+
+        await page.goto(`${base}/experiences.html`);
+        assert.equal(await page.locator('.jr-service-card').count(), 6);
+        await page.goto(`${base}/gallery.html`);
+        await page.locator('[data-filter="food"]').click();
+        await page.locator('.gallery-item[data-category="food"]').first().click();
+        assert(await page.locator('#photo-dialog').isVisible());
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#photo-dialog').isVisible(), false);
+        assert.equal(await page.locator('.gallery-item[data-category="food"]').first().evaluate(button => button === document.activeElement), true);
+
+        await page.goto(`${base}/overview.html`);
+        await page.evaluate(() => { window.print = () => { document.body.dataset.printRequested = 'true'; }; });
+        await page.locator('#print-overview').click();
+        assert.equal(await page.locator('body').getAttribute('data-print-requested'), 'true');
       }
       await ctx.close();
     }
