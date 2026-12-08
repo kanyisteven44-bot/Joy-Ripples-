@@ -52,7 +52,7 @@ async function main() {
         page.off('pageerror', onError);
         if (result.scrollWidth>width+1 || result.excess.length || result.broken.length || pageErrors.length) { failures++; console.log('ISSUE', width, name, JSON.stringify({...result,pageErrors})); }
         else if(audit && (width===390 || width===1440)) console.log('AUDIT', width, name, JSON.stringify(result));
-        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','contact.html','menu.html','gallery.html'].includes(name)) {
+        if (shotDir && (width===390||width===1440) && ['index.html','reserve.html','stay.html','camping.html','contact.html','menu.html','gallery.html'].includes(name)) {
           await page.evaluate(async()=>Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<window.innerHeight).map(img=>img.decode().catch(()=>{}))));
           await page.screenshot({path:path.join(shotDir,`${width}-${name.replace('.html','.png')}`)});
         }
@@ -106,6 +106,25 @@ async function main() {
       assert.equal(await page.locator('#date').inputValue(),arrival);
       assert.equal(await page.locator('#visit-extra-departure').inputValue(),departure);
       assert.equal(await page.locator('#guests').inputValue(),'3');
+      if (width === 390 || width === 1440) {
+        await page.goto(`${base}/stay.html`);
+        await page.locator('.jr-hero-actions a[href="reserve.html"]').click();
+        await page.waitForURL('**/reserve.html');
+
+        await page.goto(`${base}/camping.html`);
+        await page.locator('.jr-hero-actions .button').click();
+        await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === 'Camping');
+        assert.equal(await page.locator('#service').inputValue(), 'Camping');
+
+        await page.goto(`${base}/menu.html`);
+        await page.locator('.jr-hero-actions a[href="#browse-menu"]').click();
+        await page.waitForURL('**/menu.html#browse-menu');
+        await page.locator('#product-grid [data-add]').first().click();
+        assert.equal(await page.locator('#cart-count').textContent(), '1');
+        await page.locator('#view-cart').click();
+        await page.locator('dialog[open] .cart-line').waitFor();
+        await page.locator('#close-cart').click();
+      }
       await ctx.close();
     }
   } finally { await browser.close(); server.close(); }

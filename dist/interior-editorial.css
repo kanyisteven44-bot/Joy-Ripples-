@@ -1,0 +1,135 @@
+/* Internal service pages: the same calm, photographic identity as the home page. */
+.jr-editorial-page { --jr-width: min(1280px, 88%); }
+.jr-editorial-page .journey-hero, .jr-editorial-page .shop-intro {
+  display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: stretch;
+  gap: 0; padding: 0; min-height: 0; background: #fff; color: #242424; isolation: auto;
+}
+.jr-editorial-page .journey-hero > div, .jr-editorial-page .shop-intro > div {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; align-self: stretch;
+  padding: clamp(42px, 5.2vw, 88px) clamp(30px, 5.5vw, 96px); background: #fff; color: #242424; min-width: 0;
+}
+.jr-editorial-page :is(.journey-hero,.shop-intro) h1, .jr-editorial-page :is(.journey-hero,.shop-intro) h1 em {
+  color: #242424 !important; font-size: clamp(37px,4.2vw,61px); font-weight: 400; line-height: 1.1; letter-spacing: -.025em;
+}
+.jr-editorial-page :is(.journey-hero,.shop-intro) h1 { margin: 0; }
+.jr-editorial-page :is(.journey-hero,.shop-intro) h1 em { font-style: normal; }
+.jr-editorial-page :is(.journey-hero,.shop-intro) .eyebrow { color: #766b5c; font-size: 11px !important; letter-spacing: .18em; margin: 0 0 16px; }
+.jr-editorial-page :is(.journey-hero,.shop-intro) p:not(.eyebrow) { color: #555; font: 400 16px/1.7 Georgia, serif !important; margin: 22px 0 24px; max-width: 470px; }
+.jr-editorial-page :is(.journey-hero,.shop-intro) .button { background: #242424; border: 1px solid #242424; color: #fff; border-radius: 0; min-height: 46px; }
+.jr-editorial-page :is(.journey-hero,.shop-intro) .button:hover { background: #484848; color: #fff; }
+.jr-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.jr-text-link { display: inline-flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 44px; color: #242424; border-bottom: 1px solid #b49a75; font: 500 13px/1.4 var(--cin-text); text-decoration: none; }
+.jr-text-link:hover { color: #775e39; }
+.jr-editorial-page .journey-hero > img, .jr-editorial-page .journey-visual img, .jr-dining-photo img {
+  width: 100%; height: clamp(410px, 43vw, 620px); min-height: 0; display: block; object-fit: cover; object-position: center 59%; background: #f6f4f1;
+}
+.jr-editorial-page .journey-visual, .jr-dining-photo { position: relative; margin: 0; min-width: 0; overflow: hidden; background: #f6f4f1; }
+.jr-editorial-page .journey-visual figcaption { position: absolute; inset: auto 0 0; z-index: 1; background: #1d1d1dc4; color: #fff; padding: 10px 14px; font-size: 11px; line-height: 1.5; }
+.jr-editorial-page .journey-visual img { object-position: center 64%; }
+.jr-stay-page .journey-hero > img { object-position: center 56%; }
+.jr-editorial-page > .section { width: var(--jr-width); margin: 0 auto; padding: clamp(54px, 6.5vw, 92px) 0; }
+.jr-editorial-page .section-heading { max-width: 720px; display: block; margin: 0 0 clamp(28px, 4vw, 44px); }
+.jr-editorial-page .section-heading .eyebrow, .jr-editorial-page .section > .eyebrow, .jr-editorial-page .section > div > .eyebrow { color: #776b5b; font-size: 10px !important; letter-spacing: .17em; margin: 0 0 11px; }
+.jr-editorial-page .section-heading h2, .jr-editorial-page .section h2 { font-size: clamp(32px, 3.5vw, 46px) !important; line-height: 1.16; }
+.jr-editorial-page .section h2 em { font-style: normal; }
+.jr-editorial-page .section-heading > p { margin: 16px 0 0; color: #555; }
+.jr-editorial-page .planning-grid { gap: clamp(24px, 4vw, 56px); }
+.jr-editorial-page .planning-grid .planning-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 0; border-top: 1px solid #b49a75; padding: 24px 0 0; box-shadow: none; }
+.jr-editorial-page .planning-card h3 { font: 400 clamp(24px, 2.4vw, 32px)/1.18 var(--cin-display); margin: 0 0 12px; }
+.jr-editorial-page .planning-card > p { color: #555; margin: 0 0 13px; font-size: 15px !important; }
+.jr-editorial-page .planning-grid .planning-card > a { margin-top: auto; }
+.jr-editorial-page .section.room-preview, .jr-editorial-page .section.guest-photo-story { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: clamp(34px, 6vw, 84px); padding-top: 0; background: #fff; }
+.jr-editorial-page :is(.room-preview,.guest-photo-story) figure { margin: 0; }
+.jr-editorial-page :is(.room-preview,.guest-photo-story) figure > img { height: clamp(350px, 35vw, 500px); width: 100%; display: block; max-height: none; object-fit: cover; object-position: center 59%; background: #f6f4f1; }
+.jr-editorial-page :is(.room-preview,.guest-photo-story) figcaption { color: #646464; font-size: 12px; line-height: 1.5; margin-top: 8px; padding: 0; }
+.jr-editorial-page :is(.room-preview,.guest-photo-story) > div > p:not(.eyebrow) { color: #555; margin: 17px 0; }
+.jr-editorial-page .simple-list { margin: 15px 0 24px; padding-left: 18px; color: #555; }
+.jr-editorial-page .simple-list li { margin-bottom: 8px; }
+.jr-editorial-page .section.arrival-guide { padding-top: 0; gap: clamp(30px, 5vw, 70px); }
+.jr-editorial-page .arrival-guide .planning-card { padding: 26px; background: #faf9f7; border: 1px solid #ebe7df; }
+.jr-editorial-page .section.planning-faq { border-top: 1px solid #e6e3dd; }
+.jr-editorial-page .planning-faq h2 { margin: 0 0 28px; }
+.jr-editorial-page .planning-faq details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid #e4e1da; border-radius: 0; background: #fff; box-shadow: none; }
+.jr-editorial-page .planning-faq summary { padding: 18px 0; min-height: 48px; font-size: 16px; color: #242424; }
+.jr-editorial-page .planning-faq details p { color: #555; padding: 0 0 18px; margin: 0; }
+.jr-editorial-page .visit-invitation { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: clamp(48px,7vw,90px) 22px; background: #232323; color: #fff; }
+.jr-editorial-page .visit-invitation .eyebrow { color: #dfd1bb; font-size: 10px !important; letter-spacing: .18em; }
+.jr-editorial-page .visit-invitation h2 { color: #fff; max-width: 100%; font-size: clamp(32px,3.8vw,52px) !important; margin: 12px 0; }
+.jr-editorial-page .visit-invitation h2 em { color: #fff; font-style: normal; }
+.jr-editorial-page .visit-invitation p:not(.eyebrow) { color: #e5e5e5; margin: 0; }
+.jr-editorial-page .invitation-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.jr-editorial-page .invitation-actions .button { background: #fff; border-color: #fff; color: #232323; }
+.jr-editorial-page .invitation-actions .underlink { color: #fff; border-color: #d7c09d; }
+
+/* Dining retains the catalogue and enquiry cart, but uses a real resort photograph for the introduction. */
+.jr-dining-page .shop-intro::before, .jr-dining-page .shop-intro::after { display: none; }
+.jr-dining-page .shop-intro { text-align: left; }
+.jr-dining-page .shop-intro > div { max-width: none; }
+.jr-dining-page .shop-intro #view-cart { margin: 0; padding: 10px 18px; width: auto; min-height: 46px; white-space: normal; border: 1px solid #242424; background: #fff; color: #242424; border-radius: 0; }
+.jr-dining-page .shop-intro #view-cart:hover { background: #f2f0ec; }
+.jr-dining-page #cart-count { background: #f4f1eb; border-color: #e3ddd1; color: #242424; }
+.jr-dining-photo img { object-position: 50% 52%; }
+.jr-dining-page .dining-tabs { width: var(--jr-width); margin: 26px auto; padding: 0 0 18px; border-bottom: 1px solid #e3e0da; background: #fff; gap: 12px 22px; justify-content: flex-start; }
+.jr-dining-page .dining-tabs a { border: 0; border-bottom: 1px solid transparent; color: #555; background: transparent; font-size: 13px; min-height: 44px; padding: 9px 0; }
+.jr-dining-page .dining-tabs a[aria-current="page"] { color: #242424; border-color: #b49a75; font-weight: 600; }
+.jr-dining-page .shop-notice { width: var(--jr-width); margin: 0 auto 16px; padding: 17px 20px; background: #faf9f7; border: 0; border-left: 2px solid #b49a75; border-radius: 0; }
+.jr-dining-page .shop-notice strong { color: #242424; font-size: 14px; }
+.jr-dining-page .shop-layout { width: var(--jr-width); margin: 0 auto; padding: 38px 0 65px; gap: 32px; }
+.jr-dining-page .shop-sidebar { background: #fff; border: 0; padding: 0 14px 0 0; }
+.jr-dining-page .shop-sidebar h2 { font: 400 24px/1.22 var(--cin-display) !important; }
+.jr-dining-page .shop-sidebar .catering-shortcut { background: #f6f4ef; color: #242424; border: 1px solid #e8e4dc; border-radius: 0; }
+.jr-dining-page .shop-tools { gap: 14px; }
+.jr-dining-page .product-grid { gap: 22px; }
+.jr-dining-page .product-card { border: 1px solid #e7e4df; border-radius: 0; box-shadow: none; background: #fff; }
+.jr-dining-page .product-card:hover { box-shadow: none; border-color: #c7b89f; }
+.jr-dining-page .product-photo { border-radius: 0; }
+.jr-dining-page .product-photo img { height: clamp(160px,19vw,255px); object-fit: cover; }
+.jr-dining-page .product-body { padding: 18px; }
+.jr-dining-page .product-body h2 { font: 400 22px/1.22 var(--cin-display) !important; }
+.jr-dining-page .product-body > p { font-size: 14px !important; color: #555; }
+.jr-dining-page .menu-guidance { background: #faf9f7; border: 0; padding: 13px 15px; }
+.jr-dining-page .editorial-moment { width: var(--jr-width); margin: 0 auto; gap: clamp(34px, 6vw, 80px); background: #fff; padding: clamp(24px,4vw,54px) 0; }
+.jr-dining-page .editorial-moment figure img { height: clamp(280px,34vw,480px); width: 100%; object-fit: cover; }
+.jr-dining-page .moment-copy { padding: 0; background: #fff; color: #242424; }
+.jr-dining-page .moment-copy h2, .jr-dining-page .moment-copy h2 em { color: #242424; font-style: normal; }
+
+@media (min-width: 1181px) {
+  body:has(.jr-editorial-page) > header .nav-group:has([aria-current="page"]) > summary { color: #f3dfbd; }
+}
+
+@media (max-width: 700px) {
+  .jr-editorial-page { --jr-width: calc(100% - 36px); }
+  .jr-editorial-page .journey-hero, .jr-editorial-page .shop-intro { grid-template-columns: 1fr; min-height: 0; }
+  .jr-editorial-page .journey-hero > img, .jr-editorial-page .journey-visual, .jr-dining-photo { order: -1; }
+  .jr-editorial-page .journey-hero > img, .jr-editorial-page .journey-visual img, .jr-dining-photo img { height: clamp(190px, 55vw, 310px); }
+  .jr-editorial-page .journey-hero > div, .jr-editorial-page .shop-intro > div { padding: 28px 18px 34px; }
+  .jr-editorial-page :is(.journey-hero,.shop-intro) h1, .jr-editorial-page :is(.journey-hero,.shop-intro) h1 em { font-size: 30px !important; line-height: 1.16; }
+  .jr-editorial-page :is(.journey-hero,.shop-intro) .eyebrow { margin-bottom: 10px; font-size: 10px !important; }
+  .jr-editorial-page :is(.journey-hero,.shop-intro) p:not(.eyebrow) { font-size: 14px !important; line-height: 1.6; margin: 14px 0 18px; }
+  .jr-editorial-page .journey-visual figcaption { font-size: 10px; padding: 7px 10px; }
+  .jr-hero-actions { gap: 8px 16px; }
+  main.jr-editorial-page > .section { padding: 31px 0 40px; }
+  .jr-editorial-page .section h2, .jr-editorial-page .section-heading h2 { font-size: 22px !important; line-height: 1.2; }
+  .jr-editorial-page .section-heading > p { margin-top: 10px; }
+  .jr-editorial-page .planning-grid { grid-template-columns: 1fr; gap: 25px; }
+  .jr-editorial-page .planning-grid .planning-card { padding: 15px 0 0; }
+  .jr-editorial-page .planning-card h3 { font-size: 21px; margin-bottom: 8px; }
+  .jr-editorial-page .planning-card > p { font-size: 14px !important; }
+  .jr-editorial-page .section.room-preview, .jr-editorial-page .section.guest-photo-story, .jr-editorial-page .section.arrival-guide { grid-template-columns: 1fr; gap: 20px; }
+  .jr-editorial-page :is(.room-preview,.guest-photo-story) figure > img { height: clamp(245px,72vw,360px); }
+  .jr-editorial-page .planning-faq summary { font-size: 14px; padding: 15px 0; }
+  .jr-editorial-page .arrival-guide .planning-card { padding: 18px; }
+  .jr-editorial-page .visit-invitation { padding: 38px 18px 44px; gap: 17px; }
+  .jr-editorial-page .visit-invitation h2 { font-size: 28px !important; }
+  .jr-dining-page .dining-tabs { margin: 5px auto 16px; gap: 4px 16px; padding-bottom: 9px; }
+  .jr-dining-page .dining-tabs a { font-size: 12px; }
+  .jr-dining-page .shop-notice { margin: 0 auto 13px; padding: 13px 14px; }
+  .jr-dining-page .shop-layout { padding: 22px 0 40px; }
+  .jr-dining-page .shop-sidebar { padding: 0; }
+  .jr-dining-page .shop-sidebar h2 { font-size: 20px !important; }
+  .jr-dining-page .product-grid { gap: 16px; }
+  .jr-dining-page .product-body { padding: 15px; }
+  .jr-dining-page .product-body h2 { font-size: 20px !important; }
+  .jr-dining-page .editorial-moment { display: grid; grid-template-columns: 1fr; gap: 19px; padding: 20px 0 36px; }
+  .jr-dining-page .editorial-moment figure img { height: 235px; }
+}
