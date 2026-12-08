@@ -185,6 +185,14 @@ async function main() {
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#photo-dialog').isVisible(), false);
         assert.equal(await page.locator('.gallery-item[data-category="food"]').first().evaluate(button => button === document.activeElement), true);
+        await page.getByRole('button',{name:'Getting here'}).click();
+        const arrivalPhotos = page.locator('.gallery-item[data-category="arrival"]');
+        assert.equal(await arrivalPhotos.count(), 2);
+        assert.equal(await page.locator('.gallery-item:not([hidden])').count(),2);
+        await arrivalPhotos.first().click();
+        await page.locator('#dialog-image').evaluate(img => img.decode());
+        assert.match(await page.locator('#dialog-image').getAttribute('src'), /joy-ripples-welcome\.webp$/);
+        await page.keyboard.press('Escape');
 
         await page.goto(`${base}/overview.html`);
         await page.evaluate(() => { window.print = () => { document.body.dataset.printRequested = 'true'; }; });
