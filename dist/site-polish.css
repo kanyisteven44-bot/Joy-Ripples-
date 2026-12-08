@@ -66,7 +66,20 @@ body > header nav [aria-current="page"] { text-decoration: underline; text-under
 .jr-reserve-page .cin-reserve-card .eyebrow { color: #776b5b; margin: 0 0 9px; }
 .jr-reserve-dates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .jr-reserve-dates .field, .jr-reserve-dates input { min-width: 0; }
+.jr-stay-guest-row { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); gap: 14px; }
+.jr-stay-guest-row .field { min-width: 0; }
+#stay-duration { display: block; color: #665339; font-size: 13px; margin: -5px 0 12px; }
+#stay-duration:empty { margin: 0; }
+.jr-stay-options { border-block: 1px solid var(--jr-rule); margin: 2px 0 18px; }
+.jr-stay-options summary { padding: 11px 1px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.jr-stay-options summary span { color: #625c53; font-size: 12px; margin-inline-start: 6px; }
+.jr-stay-options[open] summary { margin-bottom: 6px; }
+.jr-stay-options textarea { min-height: 78px; }
+.jr-reserve-page #result.visit-review { background: var(--jr-paper); border-color: var(--jr-rule); scroll-margin-top: 0; }
+.jr-reserve-page .visit-review-header h2 { font: 400 27px/1.2 var(--cin-display); letter-spacing: -.02em; }
+.jr-reserve-page .visit-review-header button { min-height: 44px; min-width: 44px; }
 .jr-reserve-help { display: flex; flex-wrap: wrap; gap: 3px 18px; margin-top: 15px; }
+.jr-reserve-help a { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; border-bottom: 1px solid #b49a75; font-size: 13px; }
 .jr-overview-page .overview-sheet { max-width: 1080px; border: 0; padding: clamp(30px, 6vw, 72px) clamp(20px, 6vw, 80px); margin-block: 0; background: #fff; }
 .jr-overview-page .overview-top { gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--jr-rule); }
 .jr-overview-page .overview-photo { height: auto; max-height: 420px; object-fit: contain; background: var(--jr-paper); }
@@ -94,6 +107,9 @@ body > header nav [aria-current="page"] { text-decoration: underline; text-under
 }
 @media (max-width: 700px) {
   html { scroll-padding-block-end: calc(75px + env(safe-area-inset-bottom)); }
+  .mobile-visit { visibility: hidden; }
+  .mobile-visit.visible { visibility: visible; }
+  body > header:has(nav.open) ~ .mobile-visit { visibility: hidden; }
   .jr-editorial-page .jr-story { grid-template-columns: 1fr; gap: 18px; }
   .jr-story img { height: 220px; }
   .jr-service-grid { grid-template-columns: 1fr; gap: 25px; }
@@ -104,7 +120,7 @@ body > header nav [aria-current="page"] { text-decoration: underline; text-under
   .jr-contact-page .section.resort-location { padding-inline: 0; }
   .jr-contact-page .arrival-map .map-heading, .jr-contact-page .arrival-map figcaption { padding-inline: 18px; }
   .jr-reserve-page { display: block; }
-  .jr-reserve-page .cin-reserve-banner { height: 196px; min-height: 0; }
+  .jr-reserve-page .cin-reserve-banner { height: clamp(140px, 40vw, 196px); min-height: 0; }
   .jr-reserve-page .cin-reserve-card { padding: 28px 18px 40px; }
   .jr-not-found { grid-template-columns: 1fr; min-height: 100svh; }
   .jr-not-found > div { padding: 30px 20px; }

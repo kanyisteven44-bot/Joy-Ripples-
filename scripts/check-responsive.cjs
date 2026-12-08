@@ -73,6 +73,7 @@ async function main() {
       });
       assert(Math.abs(fold.heroTop-fold.headerBottom) <= 2, `Hero must begin immediately below the header at ${width}px`);
       assert(Math.abs(fold.heroBottom-fold.height) <= 2 && fold.nextTop >= fold.height-2, `Hero must fill the first viewport at ${width}px: ${JSON.stringify(fold)}`);
+      assert.equal(await page.locator('.cin-visit-strip a').count(), 4, 'The main planning shortcuts should sit below the hero');
       assert.equal(await page.locator('.cin-experience-grid .cin-feature').count(),4,'Four primary experiences must remain discoverable');
       assert.equal(await page.locator('.cin-gallery-grid img').count(),3,'The homepage gallery preview must contain three real photographs');
       assert.equal(await page.locator('.cin-final-invitation a[href="reserve.html"]').count(),1,'The final invitation must link to reservations');
@@ -99,19 +100,52 @@ async function main() {
       await page.locator('#arrival-date').fill(arrival);
       await page.locator('#departure-date').fill(departure);
       await page.locator('#reserve-guests').fill('3');
-      await page.getByRole('button',{name:'Request availability'}).click();
-      await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === 'Accommodation');
-      await page.locator('#visit-extra-departure').waitFor();
-      assert.equal(await page.locator('#service').inputValue(),'Accommodation');
-      assert.equal(await page.locator('#date').inputValue(),arrival);
-      assert.equal(await page.locator('#visit-extra-departure').inputValue(),departure);
-      assert.equal(await page.locator('#guests').inputValue(),'3');
+      await page.locator('#name').fill('Test Guest');
+      assert.equal(await page.locator('#stay-duration').textContent(),'3 nights');
+      await page.getByRole('button',{name:'Review stay enquiry'}).click();
+      assert(new URL(page.url()).pathname.endsWith('/reserve.html'), 'Review should stay on the reservation page');
+      assert(await page.locator('#result').isVisible(), 'A valid stay enquiry should show its review');
+      const draft = new URL(await page.locator('#review-whatsapp').getAttribute('href'));
+      assert.equal(draft.pathname, '/254722693407');
+      assert.match(draft.searchParams.get('text'), /Test Guest[\s\S]*Accommodation[\s\S]*Guests: 3[\s\S]*Departure date:/);
+      await page.locator('#review-edit').click();
+      assert.equal(await page.locator('#result').isVisible(),false);
+      assert.equal(await page.locator('#review-whatsapp').getAttribute('href'),null,'Editing must clear the previous WhatsApp link');
+
       if (width === 390 || width === 1440) {
+        await page.locator('#departure-date').fill(arrival);
+        await page.getByRole('button',{name:'Review stay enquiry'}).click();
+        assert.equal(await page.locator('#result').isVisible(),false,'A stay requires a check-out after check-in');
+        await page.locator('#departure-date').fill(departure);
+        await page.getByText('Contact and special requests').click();
+        await page.locator('#recipient').selectOption('joyce');
+        await page.locator('#details').fill('Breakfast request');
+        await page.getByRole('button',{name:'Review stay enquiry'}).click();
+        const revised = new URL(await page.locator('#review-whatsapp').getAttribute('href'));
+        assert.equal(revised.pathname, '/254722165863');
+        assert.match(revised.searchParams.get('text'), /Breakfast request/);
+
+        const params = new URLSearchParams({service:'Accommodation',date:arrival,departure,guests:'3'});
+        await page.goto(`${base}/contact.html?${params}#plan`);
+        assert.equal(await page.locator('#service').inputValue(),'Accommodation');
+        assert.equal(await page.locator('#date').inputValue(),arrival);
+        assert.equal(await page.locator('#visit-extra-departure').inputValue(),departure);
+        assert.equal(await page.locator('#guests').inputValue(),'3');
+        await page.locator('#name').fill('Test Guest');
+        await page.getByRole('button',{name:'Review my enquiry'}).click();
+        assert(await page.locator('#result').isVisible(), 'The general visit form should still show its review');
+
         await page.goto(`${base}/stay.html`);
         await page.locator('.jr-hero-actions a[href="reserve.html"]').click();
         await page.waitForURL('**/reserve.html');
 
         await page.goto(`${base}/camping.html`);
+        if (width === 390) {
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          await page.locator('.mobile-visit').waitFor({state:'visible'});
+          assert.equal(await page.locator('.mobile-visit a').last().getAttribute('href'),'contact.html?service=Camping#plan');
+          await page.evaluate(() => scrollTo(0, 0));
+        }
         await page.locator('.jr-hero-actions .button').click();
         await page.waitForURL(url => url.pathname.endsWith('/contact.html') && url.searchParams.get('service') === 'Camping');
         assert.equal(await page.locator('#service').inputValue(), 'Camping');
