@@ -28,6 +28,6 @@ for name,p in pages.items():
   if u.fragment:assert u.fragment in pages[target].ids,f'Broken anchor: {name}: {link}'
  for asset in p.assets:
   u=urlsplit(asset)
-  if u.scheme or u.netloc:continue
+  if u.scheme or u.netloc or u.path.startswith('/_vercel/'):continue  # served by Vercel (Web Analytics), not a file in dist
   assert (r/u.path.lstrip('/')).is_file(),f'Missing asset: {name}: {asset}'
 print(f'PASS: {len(pages)} pages; headings, unique IDs, links, anchors, images and scripts.')

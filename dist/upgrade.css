@@ -1,0 +1,55 @@
+/* December 2026 upgrade: packages, nearby, privacy, WhatsApp button, event production. Uses the site's palette. */
+
+/* Packages */
+.jr-package-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:36px}
+.jr-package{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#e8d8c5);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.jr-package:hover{transform:translateY(-4px);box-shadow:0 18px 40px #35251f1f}
+.jr-package figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.jr-package img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.jr-package:hover img{transform:scale(1.04)}
+.jr-package-body{display:flex;flex-direction:column;gap:10px;padding:24px 24px 26px;flex:1}
+.jr-package-body .eyebrow{margin:0;color:var(--copper,#ae663f);letter-spacing:.14em;font-size:11px}
+.jr-package-body h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:24px;line-height:1.2}
+.jr-package-body p{margin:0;color:var(--muted,#6d625a)}
+.jr-package-list{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.jr-package-list li{position:relative;padding-left:22px;font-size:14.5px}
+.jr-package-list li::before{content:'';position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--copper,#ae663f);opacity:.75}
+.jr-package-rate{font-size:12.5px;letter-spacing:.04em;color:var(--muted,#6d625a);border-top:1px solid var(--line,#e8d8c5);padding-top:12px;margin-top:auto!important}
+.jr-package .button{align-self:flex-start;margin-top:6px}
+.jr-season{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;background:var(--paper,#faf6ef);border:1px solid var(--line,#e8d8c5);padding:40px!important;margin-top:10px}
+.jr-nearby-grid .jr-tip{font-size:13.5px;font-style:italic;color:var(--copper,#ae663f);margin-top:8px}
+
+/* Privacy notice */
+.jr-legal{max-width:760px;margin:0 auto}
+.jr-legal h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,48px);line-height:1.15;margin:6px 0 18px}
+.jr-legal h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;margin:28px 0 8px}
+.jr-legal p{color:var(--muted,#6d625a);line-height:1.7}
+.jr-updated{font-size:13px;margin-top:30px}
+
+/* Event production partner (Gatherings) */
+.jr-editorial-page .section.jr-production{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;background:#202020!important;color:#f4ece1;padding:56px clamp(22px,5vw,64px)!important;max-width:none}
+.jr-editorial-page .section.jr-production > div > .eyebrow{color:#d8b48a!important}
+.jr-editorial-page .section.jr-production h2{color:#fff!important}
+.jr-editorial-page .section.jr-production h2 em{color:#d8b48a!important;font-style:italic}
+.jr-editorial-page .section.jr-production p{color:#d9cfc2!important;margin:0 0 12px}
+.jr-editorial-page .section.jr-production strong{color:#fff}
+.jr-production-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jr-editorial-page .jr-production-list li{border:1px solid #ffffff2e;background:#ffffff0a;padding:16px 18px;font-size:14px;line-height:1.5;color:#d9cfc2!important}
+.jr-editorial-page .jr-production-list li strong{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:18px;color:#fff!important;margin-bottom:4px}
+.jr-editorial-page .jr-production .button{background:#d8b48a!important;border-color:#d8b48a!important;color:#202020!important}
+.jr-editorial-page .jr-production a.underlink{color:#f4ece1!important}
+
+/* WhatsApp button on every page */
+.jr-whatsapp{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:999px;background:#1f8f4e;color:#fff;font:600 14px/1 'DM Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 28px #0003;transition:transform .2s ease,box-shadow .2s ease}
+.jr-whatsapp:hover,.jr-whatsapp:focus-visible{transform:translateY(-2px);box-shadow:0 14px 32px #0004;color:#fff}
+.jr-whatsapp svg{width:24px;height:24px;flex:0 0 auto}
+.jr-whatsapp-raise .jr-whatsapp{bottom:96px}
+@media (max-width:720px){
+ .jr-whatsapp{right:14px;bottom:86px;height:52px;width:52px;padding:0;justify-content:center}  /* above the phone visit bar */
+ .jr-whatsapp span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .jr-whatsapp-raise .jr-whatsapp{bottom:86px}
+ .jr-season,.jr-editorial-page .section.jr-production{grid-template-columns:1fr;padding:32px 20px!important}
+ .jr-production-list{grid-template-columns:1fr}
+ .jr-package-body{padding:20px}
+}
+@media print{.jr-whatsapp{display:none}}

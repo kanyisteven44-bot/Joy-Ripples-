@@ -93,3 +93,18 @@ Restored the established full-bleed photographic homepage, navigation, page hier
 Kept the established full-bleed design, navigation, restored original welcome photograph and real property gallery. Replaced the basic general contact enquiry with a service-aware planner covering dining, accommodation, camping, venue hire, catering, team building and arrival questions. Service-specific optional fields collect appropriate details such as arrival/departure dates, rooms requested, guest requirements, meal preferences, tent arrangements, event location or occasion, setup and group objectives. Guests choose Isaac or Joyce, review the exact brief in the website, edit it, copy it or explicitly continue to WhatsApp. No message is sent or externally opened automatically, no personal information is stored by the website, and availability/rates are not presented as confirmed. Dates are validated against the guest's local day; optional departure dates must be after arrival. Directions can be requested without a date or guest count.
 
 Improved the contact section's visual hierarchy using the existing typography and palette, and made the first hero text immediately visible. Prioritised the correct hero image on each page instead of preloading unrelated photographs. The first gallery row loads without lazy placeholders. Structural validation now includes stylesheets, preloads, responsive image sources and full-size gallery asset paths. Enquiry regression tests cover all seven services for both contact recipients, invalid dates/options/counts, message encoding and no automatic external navigation; the cart and catering tests remain intact.
+
+## 8 December: packages, nearby, privacy, WhatsApp, events production, speed
+
+- **Faster pages:** 32 large photos resized/recompressed (same names and dimensions where already ≤1600px; about 3.3 MB lighter). Logo reduced from 60 KB to 14 KB (it loads on every page).
+- **Getaways & packages** (`packages.html`): weekend getaway, garden day out, team retreat, camping weekend and garden celebrations, each with "Rates on request · confirmed by the resort" and a button that prefills the matching enquiry. Resort photos only. No prices are claimed.
+- **Things to do nearby** (`nearby.html`): Thomson's Falls, Lake Ol Bolossat, Nyahururu and the Laikipia countryside, without travel-time claims; a slow-day itinerary at the resort.
+- **Privacy notice** (`privacy.html`) describing what the forms do (prepare WhatsApp messages on the device, nothing stored by the site), the dining cart in local storage, anonymous visit statistics and how to ask for correction or deletion (Kenya Data Protection Act, 2019).
+- **WhatsApp button** on every page (above the phone visit bar; raised on Dining and Catering where the cart bar sits).
+- **Events:** "Sound, stage & lighting" section on Gatherings introducing Sound Fusion Ltd as event production partner.
+- **Visit statistics:** Vercel Web Analytics script on every page. It counts visits only after Web Analytics is enabled for the project in the Vercel dashboard; until then the script returns 404 harmlessly. `check-site.py` now skips `/_vercel/` paths.
+- Menu (Experience group), footer and sitemap link the new pages; phone visit-bar labels set per new page.
+
+Checks: 18 pages pass headings, IDs, links, anchors and assets; enquiry regression checks pass; 144 rendered-layout checks (18 pages × 8 widths) flag nothing. Browser screenshots reviewed for Packages, Events and Dining on desktop and phone.
+
+Still needed from the resort: approved prices for the packages, room photos/details, opening hours, exact entrance pin and booking/deposit terms. Confirm the Sound Fusion partnership wording with the resort before publishing.
