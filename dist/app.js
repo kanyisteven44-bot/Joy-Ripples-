@@ -24,8 +24,19 @@ document.querySelectorAll('[data-filter]').forEach(filter=>filter.addEventListen
 let revealObserver;
 function reveals(){revealObserver?.disconnect();document.querySelectorAll('.reveal').forEach(el=>el.classList.remove('motion-pending'));if(motion.matches||!('IntersectionObserver'in window))return;revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('motion-pending');entry.target.classList.add('motion-visible');revealObserver.unobserve(entry.target)}}),{threshold:.06});document.querySelectorAll('.intro-images,.intro-copy,.brand-story,.section-heading,.card,.gather-photo,.gather-content,.faq>div,.occasion-grid,.plan form').forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('reveal','motion-pending');revealObserver.observe(el)}})}
 reveals();motion.addEventListener('change',reveals);
+const mobileActions = $('.mobile-visit');
+const enquiryArea = $('#plan, #stay-enquiry, #catering-planner');
 let scheduled=false;
-function updateScroll(){scheduled=false;const scroll=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;$('.scroll-progress').style.transform=`scaleX(${max>0?scroll/max:0})`;$('header').classList.toggle('scrolled',scroll>20);const plan=$('#plan')?.getBoundingClientRect();$('.mobile-visit').classList.toggle('visible',scroll>window.innerHeight*.65&&(!plan||plan.top>window.innerHeight||plan.bottom<0))}
+function updateScroll() {
+  scheduled = false;
+  const scroll = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('.scroll-progress').style.transform = `scaleX(${max > 0 ? scroll / max : 0})`;
+  $('header').classList.toggle('scrolled', scroll > 20);
+  const bounds = enquiryArea?.getBoundingClientRect();
+  const showingEnquiry = bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
+  mobileActions.classList.toggle('visible', scroll > window.innerHeight * .65 && !showingEnquiry);
+}
 window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(updateScroll)}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
 
 // Accessible disclosure navigation: one submenu at a time.

@@ -117,13 +117,62 @@
     return { rows, message, recipient, href: `https://wa.me/${recipient.phone}?text=${encodeURIComponent(message)}` };
   }
 
-  function init() {
-    const q = selector => document.querySelector(selector);
-    const form = q('#enquiry');
+  function bindReview(form, makeBrief, editField) {
+    const q = selector => form.querySelector(selector);
+    const result = q('#result'), copy = q('#copy'), reviewText = q('#review-message');
+    const reviewRows = q('#review-rows'), reviewContact = q('#review-contact');
+    const reviewLink = q('#review-whatsapp'), reviewError = q('#visit-error');
+    let draft = '';
+
+    function invalidateReview() {
+      result.hidden = true;
+      copy.textContent = 'Copy enquiry';
+      reviewLink.removeAttribute('href');
+      reviewError.hidden = true;
+      draft = '';
+    }
+    form.addEventListener('input', invalidateReview);
+    form.addEventListener('change', invalidateReview);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      try {
+        const brief = makeBrief();
+        draft = brief.message;
+        reviewRows.replaceChildren();
+        for (const [label, value] of brief.rows) {
+          const term = document.createElement('dt'); term.textContent = label;
+          const description = document.createElement('dd'); description.textContent = value;
+          reviewRows.append(term, description);
+        }
+        reviewContact.textContent = `To ${brief.recipient.full}`;
+        reviewText.textContent = draft;
+        reviewLink.href = brief.href;
+        result.hidden = false;
+        reviewError.hidden = true;
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+      } catch (error) {
+        invalidateReview();
+        reviewError.textContent = error.message;
+        reviewError.hidden = false;
+        reviewError.focus();
+      }
+    });
+    q('#review-edit').addEventListener('click', () => { invalidateReview(); editField.focus(); });
+    copy.addEventListener('click', async () => {
+      if (!draft) return;
+      try { await navigator.clipboard.writeText(draft); copy.textContent = 'Enquiry copied'; }
+      catch { copy.textContent = 'Select the message to copy'; q('#review-plain').open = true; reviewText.focus(); }
+    });
+  }
+
+  function initVisit() {
+    const form = document.querySelector('#enquiry');
     if (!form) return;
+    const q = selector => form.querySelector(selector);
     const service = q('#service'), date = q('#date'), guests = q('#guests'), name = q('#name'), details = q('#details');
-    const extras = q('#visit-extra-fields'), result = q('#result'), copy = q('#copy'), reviewText = q('#review-message');
-    const reviewRows = q('#review-rows'), reviewContact = q('#review-contact'), reviewLink = q('#review-whatsapp'), reviewError = q('#visit-error');
+    const extras = q('#visit-extra-fields');
     const params = new URLSearchParams(location.search);
     const requested = params.get('service');
     if (own(services, requested)) service.value = requested;
@@ -139,8 +188,6 @@
     if ((requested === 'Accommodation' || requested === 'Camping') && validDate(requestedDeparture || '') && requestedDeparture >= today && (!date.value || requestedDeparture > date.value)) {
       savedExtras.set(requested, { departure: requestedDeparture });
     }
-    let draft = '';
-
     function collectExtras() {
       return Object.fromEntries([...extras.querySelectorAll('[data-visit-field]')].map(el => [el.dataset.visitField, el.value]));
     }
@@ -186,53 +233,45 @@
       }
       updateDeparture();
     }
-    function invalidateReview() {
-      result.hidden = true;
-      copy.textContent = 'Copy enquiry';
-      reviewLink.removeAttribute('href');
-      reviewError.hidden = true;
-      draft = '';
-    }
-    service.addEventListener('change', () => { renderExtras(); invalidateReview(); });
+    service.addEventListener('change', renderExtras);
     date.addEventListener('input', updateDeparture);
-    name.addEventListener('input', () => name.setCustomValidity(''));
-    form.addEventListener('input', invalidateReview);
-    form.addEventListener('change', invalidateReview);
     renderExtras();
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      updateDeparture();
-      if (!form.reportValidity()) return;
-      try {
-        const brief = buildVisitEnquiry({ service: service.value, name: name.value, date: date.value, guests: guests.value, recipient: q('#recipient').value, details: details.value, extras: collectExtras() }, today);
-        draft = brief.message;
-        reviewRows.replaceChildren();
-        for (const [label, value] of brief.rows) {
-          const term = document.createElement('dt'); term.textContent = label;
-          const description = document.createElement('dd'); description.textContent = value;
-          reviewRows.append(term, description);
-        }
-        reviewContact.textContent = `To ${brief.recipient.full}`;
-        reviewText.textContent = draft;
-        reviewLink.href = brief.href;
-        result.hidden = false;
-        reviewError.hidden = true;
-        result.focus({ preventScroll: true });
-        result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-      } catch (error) {
-        invalidateReview();
-        reviewError.textContent = error.message;
-        reviewError.hidden = false;
-      }
-    });
-    q('#review-edit').addEventListener('click', () => { invalidateReview(); service.focus(); });
-    copy.addEventListener('click', async () => {
-      if (!draft) return;
-      try { await navigator.clipboard.writeText(draft); copy.textContent = 'Enquiry copied'; }
-      catch { copy.textContent = 'Select the message to copy'; const panel = q('#review-plain'); panel.open = true; reviewText.focus(); }
-    });
+    bindReview(form, () => buildVisitEnquiry({
+      service: service.value, name: name.value, date: date.value, guests: guests.value,
+      recipient: q('#recipient').value, details: details.value, extras: collectExtras(),
+    }), service);
   }
+
+  function initStay() {
+    const form = document.querySelector('#reserve-form');
+    if (!form) return;
+    const q = selector => form.querySelector(selector);
+    const arrival = q('#arrival-date'), departure = q('#departure-date'), guests = q('#reserve-guests');
+    const name = q('#name'), duration = q('#stay-duration');
+    const today = localToday();
+    arrival.min = today;
+
+    function updateDates() {
+      departure.min = followingDay(arrival.value) || today;
+      const datesInOrder = validDate(arrival.value) && validDate(departure.value) && departure.value > arrival.value;
+      const nights = datesInOrder ? (Date.parse(departure.value) - Date.parse(arrival.value)) / 86400000 : 0;
+      duration.textContent = nights ? `${nights} ${nights === 1 ? 'night' : 'nights'}` : '';
+      departure.setCustomValidity(departure.value && arrival.value && departure.value <= arrival.value ? 'Check-out must be after check-in.' : '');
+    }
+    arrival.addEventListener('input', updateDates);
+    departure.addEventListener('input', updateDates);
+    updateDates();
+    bindReview(form, () => buildVisitEnquiry({
+      service: 'Accommodation', name: name.value, date: arrival.value, guests: guests.value,
+      recipient: q('#recipient').value, details: q('#details').value, extras: { departure: departure.value },
+    }), arrival);
+    name.disabled = false;
+    q('#stay-name-field').hidden = false;
+  }
+
   if (typeof module !== 'undefined' && module.exports) module.exports = { buildVisitEnquiry, localToday, followingDay, services };
-  if (typeof document !== 'undefined') init();
+  if (typeof document !== 'undefined') {
+    initVisit();
+    initStay();
+  }
 })();
