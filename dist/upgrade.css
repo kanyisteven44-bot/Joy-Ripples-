@@ -133,3 +133,10 @@ footer .jr-trust .jr-trust-warn{color:#9b2c1c;font-weight:600}
 .jr-faq-jump a{border-radius:2px;min-height:44px}
 .jr-steps li:before{border-radius:2px}
 @media(max-width:700px){.jr-related-links{grid-template-columns:1fr;padding:18px 20px}.jr-related-links a{font-size:14px;padding:15px}.jr-home-help{margin-top:8px}}
+
+/* Keep enquiry controls unobstructed on small screens and while editing. */
+body.jr-quick-in-view .jr-whatsapp{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
+.jr-quick-form,.jr-quick-form label,.jr-quick-row>*{min-width:0}
+.jr-quick-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jr-quick-row-2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:380px){.jr-quick-row-2{grid-template-columns:1fr}.jr-quick-form{padding:16px 12px}}
